@@ -34,7 +34,7 @@
       ]
     },
     {
-      "source": "/(evenza-profile.webp|evenza-profile-small.webp|og-image.jpg|og-image.webp|evenza-placeholder.svg|favicon.svg|icon-192.png|icon-512.png)",
+      "source": "/(evenza-profile.webp|evenza-profile-small.webp|og-image.jpg|og-image.webp|evenza-placeholder.svg|favicon.svg|favicon-16x16.png|favicon-32x32.png|favicon-48x48.png|icon-192.png|icon-512.png)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
       ]
