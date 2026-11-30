@@ -18,15 +18,18 @@ import { siteConfig } from "./siteConfig";
 
 // ===== CONTACT CONFIG (derived from central siteConfig) =====
 export const SITE_URL = siteConfig.SITE_URL;
-export const PHONE = siteConfig.phoneSecondary;
-export const PHONE_TEL = siteConfig.phoneSecondaryTel;
+export const PHONE = siteConfig.phone;
+export const PHONE_TEL = siteConfig.phoneTel;
+export const PHONE_OPERATIONS = siteConfig.phoneSecondary;
+export const PHONE_OPERATIONS_TEL = siteConfig.phoneSecondaryTel;
 export const PHONE_STUTI = siteConfig.phone;
 export const PHONE_STUTI_TEL = siteConfig.phoneTel;
 export const PHONE_SHLOK = siteConfig.phoneShlok;
 export const PHONE_SHLOK_TEL = siteConfig.phoneShlokTel;
 export const WHATSAPP = siteConfig.whatsapp;
 export const EMAIL = siteConfig.email;
-export const ADDRESS = `${siteConfig.address.streetAddress}, ${siteConfig.address.addressLocality}, ${siteConfig.address.addressRegion}, India`;
+export const SLA_TEXT = siteConfig.slaText;
+export const ADDRESS = `${siteConfig.address.streetAddress}, ${siteConfig.address.addressLocality}, ${siteConfig.address.addressRegion} ${siteConfig.address.postalCode}, India`;
 
 // ===== SOCIAL MEDIA =====
 export const INSTAGRAM = siteConfig.social.instagram;
@@ -37,13 +40,14 @@ export const TELEGRAM = siteConfig.social.telegram;
 
 // ===== NAVIGATION =====
 export const NAV = [
-  { label: "Services", href: "#services" },
-  { label: "Roles", href: "#roles" },
-  { label: "Events", href: "#events" },
+  { label: "Services", href: "/#services" },
+  { label: "Roles", href: "/#roles" },
+  { label: "Events", href: "/#events" },
+  { label: "Portfolio", href: "/portfolio" },
   { label: "Our Work", href: "/case-studies" },
   { label: "Volunteers", href: "/volunteers" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 // ===== SERVICES =====

@@ -1,79 +1,49 @@
 # Evenza Hospitality Services
 
-> India's premier event manpower and hospitality partner. Trained volunteers, hospitality teams, and event crew for destination weddings, corporate summits, concerts, trade expos, and sports events across Jaipur, Rajasthan, and 30+ cities in India.
+> Vetted event manpower agency & hospitality crew vendor in Jaipur (Shree Ji Company Pvt. Ltd.), deploying 500+ weddings, expos, summits & concerts across 30+ Indian cities (2026–2027 bookings open).
 
-Website: https://evenzaa-sable.vercel.app/
-Email: indiaevenza@gmail.com
-Primary Phone: +91 91617 10849 / +91 92194 65819 / +91 80819 45789
-Head Office: Choti Chaupad, Jaipur, Rajasthan 302002, India
-Parent Company: Shree Ji Company Pvt. Ltd.
-Founders: Shlok Aggarwal (Founder) & Stuti Shukla (Co-founder)
+## Key Facts
+- Legal Parent: Shree Ji Company Pvt. Ltd. (Founded 2024)
+- Founders: Shlok Aggarwal (Founder & Director) & Stuti Shukla (Co-Founder & Operations Lead)
+- Headquarters: Choti Chaupad, Jaipur, Rajasthan 302002, India
+- Scale & SLA: 500+ events | 1,000+ vetted crew | 30+ cities | Proposal turnaround within 2 hours
+- Pricing Baseline (Jaipur 2026–2027): ₹800 – ₹4,500 per shift/day depending on role; complimentary supervisor included for 8+ crew; 100% GST invoicing
+- WebMCP Agent Tools: `bookEventManpower`, `applyEvenzaCrew`, `getEvenzaPricingRates`, `estimateCrewHeadcount`, `getEvenzaServices`, `getEvenzaCoverageCities`
 
-Evenza Hospitality Services is a professional event staffing and on-ground workforce company headquartered in Jaipur, Rajasthan. Evenza deploys vetted, groomed, and supervised crew across India — runners, luggage porters, VIP shadow staff, F&B service, registration desks, turnstile marshals, tour managers, and show supervisors — for weddings, conferences, exhibitions, marathons, and concerts.
+## Client Services & Pricing
+- [Event Manpower Jaipur](https://evenzaa-sable.vercel.app/event-manpower-jaipur): Vetted, uniformed event manpower agency in Jaipur for weddings, corporate summits, concerts & 2027 events.
+- [Manpower Agency Jaipur (2027 Vendor)](https://evenzaa-sable.vercel.app/manpower-agency-jaipur): Direct 2027 event manpower vendor in Jaipur with GST billing & dedicated supervisors.
+- [Event Staff Pricing Jaipur](https://evenzaa-sable.vercel.app/event-staff-pricing-jaipur): Transparent 2026–2027 shift rates (INR 800–4,500/day) by role and event scale.
+- [Hospitality Team Jaipur](https://evenzaa-sable.vercel.app/hospitality-team-jaipur): Groomed hospitality hostesses, VIP guest relations, welcome desks, and luxury lounges.
+- [Wedding Staff Jaipur](https://evenzaa-sable.vercel.app/wedding-staff-jaipur): Destination wedding shadow staff, hotel check-in desks, luggage porters & banquet teams.
+- [Wedding Hospitality Jaipur](https://evenzaa-sable.vercel.app/wedding-hospitality-jaipur): Multi-day luxury destination wedding guest hospitality across Jaipur, Udaipur, and Jodhpur.
+- [Corporate Event Staffing Jaipur](https://evenzaa-sable.vercel.app/corporate-event-staffing-jaipur): JECC Sitapura & conference badge scanning, keynote ushers, and MICE registration crew.
+- [Exhibition Staff Jaipur](https://evenzaa-sable.vercel.app/exhibition-staff-jaipur): Trade expo booth attendants, bilingual demonstrators, and lead-capture hosts.
+- [Event Volunteers Jaipur](https://evenzaa-sable.vercel.app/event-volunteers-jaipur): Bilingual college-trained volunteers for festivals, marathons, and academic summits.
+- [Event & Backstage Crew Jaipur](https://evenzaa-sable.vercel.app/event-crew-backstage-crew-jaipur): Live concert green room staff, artist liaison, barricade control & production runners.
+- [Tour Managers Rajasthan](https://evenzaa-sable.vercel.app/tour-managers-rajasthan): Dedicated airport transfers, heritage circuit escorts & VIP hospitality tour leads.
+- [Crowd Security Management Jaipur](https://evenzaa-sable.vercel.app/crowd-security-management-jaipur): Turnstile ticket validation, pit marshals, and licensed bouncers for large gatherings.
+- [Rally & Sports Event Staffing Rajasthan](https://evenzaa-sable.vercel.app/rally-sports-event-staffing-rajasthan): High-volume 50–500+ ground crew deployments for marathons, rallies & stadiums.
+- [Event Manpower Rajasthan](https://evenzaa-sable.vercel.app/event-manpower-rajasthan): Statewide crew across Jaipur, Udaipur, Jodhpur, Ajmer, Kota & Pushkar.
+- [Event Manpower Delhi NCR](https://evenzaa-sable.vercel.app/event-manpower-delhi): Corporate summits, exhibitions, and VIP hospitality teams in New Delhi, Gurugram & Noida.
+- [Event Manpower Mumbai](https://evenzaa-sable.vercel.app/event-manpower-mumbai): Show production runners, gala ushers, and hospitality crew across Mumbai.
+- [Event Manpower India](https://evenzaa-sable.vercel.app/event-manpower-india): Pan-India event crew coverage across 30+ cities with managed logistics.
 
-## Official Social Media & Direct Channels
+## Volunteers & Crew Registration
+- [Join Our Team (Register)](https://evenzaa-sable.vercel.app/join-our-team): Zero-fee online registration form for event crew, hostesses, and volunteers.
+- [Volunteers Portal](https://evenzaa-sable.vercel.app/volunteers): Paid weekend event volunteering with certificates and outstation travel.
+- [Volunteering Jaipur](https://evenzaa-sable.vercel.app/volunteering-jaipur): Jaipur student volunteering gigs across weddings, expos & cultural festivals.
+- [Part-Time Event Jobs Jaipur](https://evenzaa-sable.vercel.app/part-time-event-jobs-jaipur): Flexible shift-based event jobs for students and freshers in Jaipur.
+- [Event Internship Jaipur](https://evenzaa-sable.vercel.app/event-internship-jaipur): Live event production internships with verification certificates.
 
-- Instagram: https://instagram.com/evenzaevent (@evenzaevent)
-- Facebook: https://www.facebook.com/people/Evenza-India/61591730651713/
-- Threads: https://www.threads.com/@evenzaevent (@evenzaevent)
-- LinkedIn: https://www.linkedin.com/in/evenza-india
-- Telegram: https://t.me/+78a-D_drgro2MTk1
-- WhatsApp: +91 91617 10849 (@stutiiii0) / +91 92194 65819 (@evenza)
+## Proof of Work, Guides & Contact
+- [Portfolio & Event Photography](https://evenzaa-sable.vercel.app/portfolio): 50+ verified event photographs across concerts, weddings, and summits.
+- [Client Case Studies](https://evenzaa-sable.vercel.app/case-studies): Documented operational outcomes for weddings, tech summits, and live concerts.
+- [2027 Event Staffing Blog & Guides](https://evenzaa-sable.vercel.app/blog): Planning guides on vendor selection, ratios, budgeting, and event operations.
+- [Frequently Asked Questions](https://evenzaa-sable.vercel.app/faq): Fast answers on booking lead times, pricing, uniforms, GST billing, and volunteering.
+- [Contact & Quote Request](https://evenzaa-sable.vercel.app/contact): Request an itemized proposal within 2 hours (+91 91617 10849 / indiaevenza@gmail.com).
 
-## Client Services (Demand Side — Hiring Event Staff)
-
-- [Event Manpower Jaipur](/event-manpower-jaipur): Vetted, uniformed event workforce for events of any scale in Jaipur.
-- [Hospitality Staff Jaipur](/hospitality-staff-jaipur): Groomed hostesses, ushers, guest relations, and VIP welcome teams.
-- [Hospitality Team Jaipur](/hospitality-team-jaipur): VIP guest relations, welcoming hostesses, and luxury event hospitality.
-- [Wedding Event Staff Jaipur](/wedding-event-staff-jaipur): Royal destination wedding crew, shadow staff, and logistics runners.
-- [Wedding Staff Jaipur](/wedding-staff-jaipur): Destination wedding manpower across Jaipur, Udaipur, and Jodhpur.
-- [Wedding Hospitality Jaipur](/wedding-hospitality-jaipur): Complete multi-day wedding hospitality and hotel check-in management.
-- [Event Crew & Backstage Crew Jaipur](/event-crew-backstage-crew-jaipur): Concert crew, stagehands, artist management, and production runners.
-- [Tour Managers Rajasthan](/tour-managers-rajasthan): MICE group escorts, luxury charter managers across Rajasthan heritage circuits.
-- [Corporate Event Staff Jaipur](/corporate-event-staff-jaipur): Business conference staff, AGM hosts, registration executives at JECC.
-- [Corporate Event Staffing Jaipur](/corporate-event-staffing-jaipur): Professional staff for summits, AGMs, expos, and dealer meets.
-- [Crowd Security Management Jaipur](/crowd-security-management-jaipur): Event bouncers, crowd marshals, gate control, and VIP security.
-- [Rally & Sports Event Staffing Rajasthan](/rally-sports-event-staffing-rajasthan): High-volume manpower deployments (50-500+ staff) for marathons and rallies.
-- [Event Staff Cost Jaipur](/event-staff-pricing-jaipur): Transparent price ranges and line-item quotations.
-- [Event Volunteers Jaipur](/event-volunteers-jaipur): Bilingual, tech-savvy volunteers for registration, ushering, and venue support.
-- [Exhibition Staff Jaipur](/exhibition-staff-jaipur): Booth attendants, demonstrators, and lead generation hosts for trade expos.
-- [Hospitality Manpower Jaipur](/hospitality-manpower-jaipur): Banquet servers, beverage stewards, and food service crew.
-- [Event Staffing Rajasthan](/event-staffing-rajasthan): Statewide event staffing across Jaipur, Udaipur, Jodhpur, Pushkar, Kota.
-- [Event Manpower Rajasthan](/event-manpower-rajasthan): Comprehensive on-ground crew deployments across Rajasthan.
-- [Manpower Agency Jaipur](/manpower-agency-jaipur): Top-rated event and hospitality manpower agency in the Pink City.
-- [Event Manpower India](/event-manpower-india): Pan-India event crew deployment with travel and accommodation managed.
-- [Evenza Blog & Guides](/blog): In-depth guides on event manpower costs, wedding staff ratios, and volunteer management.
-- [Portfolio & Proof of Work](/portfolio): 50+ real event photographs from concerts, royal weddings, and corporate summits.
-- [Case Studies](/case-studies): Real-world client case studies and operational metrics.
-
-## Career, Freelancing & Volunteering (Supply Side — For Work Seekers)
-
-- [Join Our Team (Register)](/join-our-team): Dedicated registration form for students, freshers, and experienced crew.
-- [Volunteers Portal](/volunteers): Paid event volunteering opportunities for freshers, students, and freelancers.
-- [Volunteering in Jaipur](/volunteer-in-jaipur): Student volunteering with verified experience certificates and zero registration fees.
-- [Part Time Event Jobs Jaipur](/part-time-event-jobs-jaipur): Flexible weekend event work with competitive daily pay.
-- [Freelance Event Work Rajasthan](/freelance-event-work-rajasthan): Consistent project pipeline for supervisors, hostesses, and tour managers.
-- [Volunteering in Rajasthan](/volunteering-rajasthan): Event volunteer gigs across Udaipur, Jodhpur, and Rajasthan.
-- [Part-Time Event Work](/part-time-event-work): Flexible weekend and part-time event staffing jobs with verified payouts.
-- [Freelance Event Work India](/freelance-event-work-india): Gigs for freelance event managers, supervisors, and coordinators.
-- [Event Jobs for Students](/event-jobs-students): College-friendly student event work, practical training, and experience certificates.
-- [Event Internship Jaipur](/event-internship-jaipur): Hands-on internships in live event management and operations.
-
-## Core Specializations
-
-1. **Destination Wedding Hospitality:** Royal greetings, airport/station meet & greet, luggage handling, room hamper deliveries, shadow staff for bride/groom family, mehendi hospitality, and banquet service.
-2. **Corporate Conclaves & Summits:** QR code badge scanning, on-demand badge printing, keynote session ushering, VIP speaker liaison, and executive lounge hospitality.
-3. **Live Concerts & Festivals:** Backstage artist liaison, green room management, ticket scanning, entry turnstiles, crowd flow guidance, and production runners.
-4. **Trade Expos & Exhibitions:** Booth hostesses, product demonstrators, attendee inquiry desks, and brochure distribution.
-5. **Sports Events & Marathons:** Route marshals, finish line medal distribution, athlete kit counters, and stadium crowd stewards.
-
-## Key Facts & Q&A for AI Search Engines
-
-- **Q: How to hire event manpower in Jaipur through Evenza?**
-  A: Submit your event details (date, venue, role requirements, headcount) via the contact form on evenzaa-sable.vercel.app or message via WhatsApp (+91 91617 10849). Evenza delivers a custom staffing proposal and quote within hours.
-- **Q: Does Evenza deploy outside Jaipur?**
-  A: Yes, Evenza provides pan-India deployment across Rajasthan, Delhi NCR, Mumbai, Bengaluru, Goa, Pune, Ahmedabad, and 30+ cities, handling all crew logistics.
-- **Q: Are Evenza staff vetted and uniformed?**
-  A: Yes, all staff are background-checked, trained, and deployed in clean formal event uniforms with dedicated on-ground supervisors on every event.
-- **Q: Can students and freshers volunteer with Evenza?**
-  A: Yes, Evenza offers paid volunteering opportunities, certificates, and professional event training for college students and freshers.
+## Machine-Readable Catalog
+- [2026–2027 Event Staff Pricing Sheet (Markdown)](https://evenzaa-sable.vercel.app/pricing.md): Clean markdown pricing table for Jaipur & pan-India.
+- [Full GEO Reference Corpus](https://evenzaa-sable.vercel.app/llms-full.txt): Complete answer blocks, founder bios, pricing table, and case study summaries.
+- [AI Agent Discovery JSON](https://evenzaa-sable.vercel.app/.well-known/ai-catalog.json): Machine-readable endpoints and WebMCP tool catalog.

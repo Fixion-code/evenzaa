@@ -1,6 +1,5 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import { ShieldCheck, Users, Award, MapPin, Phone, Mail, Linkedin, Instagram, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -19,36 +18,46 @@ export function AboutPage() {
         "isPartOf": { "@id": `${siteConfig.SITE_URL}/#website` },
         "about": { "@id": `${siteConfig.SITE_URL}/#organization` },
         "datePublished": "2024-01-15",
-        "dateModified": "2026-10-29",
+        "dateModified": "2026-11-29",
         "breadcrumb": { "@id": `${url}#breadcrumb` },
       },
       {
         "@type": "BreadcrumbList",
         "@id": `${url}#breadcrumb`,
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": siteConfig.SITE_URL },
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": `${siteConfig.SITE_URL}/` },
           { "@type": "ListItem", "position": 2, "name": "About Us", "item": url },
         ],
       },
       {
-        "@type": "Person",
-        "@id": `${url}#shlok`,
-        "name": "Shlok Aggarwal",
-        "jobTitle": "Founder & Director",
-        "url": url,
-        "image": `${siteConfig.SITE_URL}/og-image.jpg`,
-        "sameAs": ["https://www.linkedin.com/in/evenza-india"],
-        "worksFor": { "@id": `${siteConfig.SITE_URL}/#organization` },
-      },
-      {
-        "@type": "Person",
-        "@id": `${url}#stuti`,
-        "name": "Stuti Shukla",
-        "jobTitle": "Co-Founder & Operations Lead",
-        "url": url,
-        "image": `${siteConfig.SITE_URL}/og-image.jpg`,
-        "sameAs": ["https://instagram.com/evenzaevent"],
-        "worksFor": { "@id": `${siteConfig.SITE_URL}/#organization` },
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Who runs Evenza Hospitality Services?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Evenza Hospitality Services is a brand of Shree Ji Company Pvt. Ltd., founded in Jaipur by Shlok Aggarwal (Founder & Director) and Stuti Shukla (Co-Founder & Operations Lead).",
+            },
+          },
+          {
+            "@type": "Question",
+            "name": "Does Evenza deploy its own trained manpower or subcontract to brokers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Evenza recruits, verifies IDs, grooms, briefs, and supervises its own roster directly without casual labour brokers, providing on-site supervisors for every team of 5 or more.",
+            },
+          },
+          {
+            "@type": "Question",
+            "name": "Can we book Evenza as an event manpower vendor for 2027 weddings and summits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Evenza accepts advance 2027 bookings across Jaipur, Udaipur, Jodhpur, Delhi NCR, Mumbai, and 30+ Indian cities with GST billing under Shree Ji Company Pvt. Ltd.",
+            },
+          },
+        ],
       },
     ],
   };
@@ -56,14 +65,14 @@ export function AboutPage() {
   return (
     <main id="main-content" className="pt-24 min-h-screen-dvh bg-background">
       <Helmet>
-        <title>About Evenza — Event Manpower Company in Jaipur | Shree Ji Company</title>
+        <title>About Evenza — Event Manpower Company in Jaipur | Shree Ji</title>
         <meta
           name="description"
-          content="Learn about Evenza Hospitality Services — Jaipur's trusted event staffing company, founded by Shlok Aggarwal and Stuti Shukla under Shree Ji Company Pvt. Ltd."
+          content="Meet Shlok Aggarwal & Stuti Shukla, founders of Evenza Hospitality Services (Shree Ji Company Pvt. Ltd.) — Jaipur's trusted event manpower agency for 2027."
         />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <meta name="date" content="2024-01-15" />
-        <meta name="last-modified" content="2026-10-29" />
+        <meta name="last-modified" content="2026-11-30" />
         <link rel="canonical" href={url} />
         <meta property="og:title" content="About Evenza | Event Manpower Agency Jaipur" />
         <meta property="og:description" content="Discover the faces behind Evenza — professional event manpower, hospitality staff, and volunteer management across India." />
@@ -72,38 +81,41 @@ export function AboutPage() {
         <script type="application/ld+json">{JSON.stringify(aboutJsonLd)}</script>
       </Helmet>
 
-      {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="max-w-5xl mx-auto px-6 pt-4 pb-2">
-        <ol className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <li><Link to="/" className="hover:text-gold transition-colors">Home</Link></li>
-          <li className="text-gold">› About Us</li>
+      {/* Semantic Breadcrumb Navigation */}
+      <nav aria-label="Breadcrumbs" className="breadcrumb-trail max-w-5xl mx-auto px-6 pt-4 pb-2">
+        <ol className="flex flex-wrap items-center text-xs text-muted-foreground list-none p-0 m-0">
+          <li>
+            <Link to="/" className="hover:text-gold underline-offset-4 hover:underline py-1 inline-block">
+              Home
+            </Link>
+          </li>
+          <li>
+            <Link to="/about" aria-current="page" className="text-gold font-semibold py-1 inline-block">
+              About Us
+            </Link>
+          </li>
         </ol>
       </nav>
 
-      {/* Hero Section */}
-      <section className="py-12 md:py-20 border-b border-white/5">
+      {/* Hero Section — Immediately Visible in SSR */}
+      <section className="py-12 md:py-18 border-b border-border">
         <div className="max-w-5xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center max-w-3xl mx-auto"
-          >
+          <div className="text-center max-w-3xl mx-auto">
             <span className="text-xs uppercase tracking-[0.25em] text-gold font-semibold mb-3 block">
-              Our Story & Leadership
+              Our Story &amp; Leadership
             </span>
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl text-foreground mb-6 leading-tight">
               About <span className="text-gold italic">Evenza Hospitality</span>
             </h1>
             <p className="text-xs text-muted-foreground mb-4">
-              <time dateTime="2026-10-29">Updated 29 October 2026</time> · Shree Ji Company Pvt. Ltd.
+              <time dateTime="2026-11-30">Updated 30 November 2026</time> · Shree Ji Company Pvt. Ltd.
             </p>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Evenza Hospitality Services is a venture of <strong className="text-foreground">Shree Ji Company Pvt. Ltd.</strong>, 
-              headquartered in Jaipur, Rajasthan. Born from the reality that event planners and families struggled with 
-              unreliable, untrained temporary labor, Evenza was built to professionalize on-ground event manpower.
+            <p className="answer-lead text-lg text-muted-foreground leading-relaxed">
+              Evenza Hospitality Services is a venture of <strong className="text-foreground">Shree Ji Company Pvt. Ltd.</strong>,
+              headquartered at Choti Chaupad, Jaipur, Rajasthan. Born from the reality that event planners and families struggled with
+              unreliable temporary labor, Evenza delivers background-verified hospitality and event manpower backed by founder accountability.
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -136,7 +148,7 @@ export function AboutPage() {
             <div className="card p-5">
               <Users className="w-8 h-8 text-gold mb-3" />
               <h3 className="font-display text-lg text-foreground mb-1">Dedicated Supervisors</h3>
-              <p className="text-xs text-muted-foreground">Every deployment of 5+ staff includes a seasoned team leader on site.</p>
+              <p className="text-xs text-muted-foreground">Every deployment of 8+ staff includes a seasoned team leader on site.</p>
             </div>
             <div className="card p-5">
               <Award className="w-8 h-8 text-gold mb-3" />
@@ -168,67 +180,102 @@ export function AboutPage() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
-            {/* Shlok Aggarwal */}
-            <div className="card p-6 text-center">
-              <div className="w-24 h-24 rounded-full overflow-hidden mx-auto mb-4 border-2 border-gold/40">
-                <img src="/og-image.jpg" alt="Shlok Aggarwal - Founder Evenza" className="w-full h-full object-cover" width={96} height={96} />
+            {/* Shlok Aggarwal — TODO_OWNER: replace monogram with public/shlok-aggarwal.webp headshot */}
+            <article id="shlok" className="card p-6 text-center">
+              <div className="w-24 h-24 rounded-full bg-gold/10 mx-auto mb-4 border-2 border-gold/40 flex items-center justify-center font-display text-3xl text-gold">
+                SA
               </div>
-              <h3 className="font-display text-xl text-foreground">Shlok Aggarwal</h3>
-              <p className="text-xs text-gold uppercase tracking-wider mt-0.5 mb-3">Founder &amp; Director</p>
+              <h3 className="font-display text-xl text-foreground">{siteConfig.founders[0].name}</h3>
+              <p className="text-xs text-gold uppercase tracking-wider mt-0.5 mb-3">{siteConfig.founders[0].jobTitle}</p>
               <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-                Overseeing pan-India operations, client partnerships, and large-scale deployment strategies across live concerts, political rallies, and corporate summits.
+                {siteConfig.founders[0].bio}
               </p>
+              <div className="flex flex-wrap justify-center gap-1.5 mb-4">
+                {siteConfig.founders[0].expertise.map((item) => (
+                  <span key={item} className="text-[10px] px-2.5 py-0.5 rounded-full bg-gold/10 text-gold border border-gold/20">
+                    {item}
+                  </span>
+                ))}
+              </div>
               <a
-                href="https://www.linkedin.com/in/evenza-india"
+                href={siteConfig.founders[0].profileUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs text-gold hover:underline"
               >
                 <Linkedin className="w-3.5 h-3.5" /> LinkedIn Profile
               </a>
-            </div>
+            </article>
 
-            {/* Stuti Shukla */}
-            <div className="card p-6 text-center">
-              <div className="w-24 h-24 rounded-full overflow-hidden mx-auto mb-4 border-2 border-gold/40">
-                <img src="/og-image.jpg" alt="Stuti Shukla - Co-founder Evenza" className="w-full h-full object-cover" width={96} height={96} />
+            {/* Stuti Shukla — TODO_OWNER: replace monogram with public/stuti-shukla.webp headshot */}
+            <article id="stuti" className="card p-6 text-center">
+              <div className="w-24 h-24 rounded-full bg-gold/10 mx-auto mb-4 border-2 border-gold/40 flex items-center justify-center font-display text-3xl text-gold">
+                SS
               </div>
-              <h3 className="font-display text-xl text-foreground">Stuti Shukla</h3>
-              <p className="text-xs text-gold uppercase tracking-wider mt-0.5 mb-3">Co-Founder &amp; Operations Lead</p>
+              <h3 className="font-display text-xl text-foreground">{siteConfig.founders[1].name}</h3>
+              <p className="text-xs text-gold uppercase tracking-wider mt-0.5 mb-3">{siteConfig.founders[1].jobTitle}</p>
               <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-                Spearheading destination wedding hospitality, guest shadow teams, quality assurance, and volunteer talent development across Rajasthan.
+                {siteConfig.founders[1].bio}
               </p>
+              <div className="flex flex-wrap justify-center gap-1.5 mb-4">
+                {siteConfig.founders[1].expertise.map((item) => (
+                  <span key={item} className="text-[10px] px-2.5 py-0.5 rounded-full bg-gold/10 text-gold border border-gold/20">
+                    {item}
+                  </span>
+                ))}
+              </div>
               <a
-                href="https://instagram.com/evenzaevent"
+                href={siteConfig.founders[1].profileUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs text-gold hover:underline"
               >
                 <Instagram className="w-3.5 h-3.5" /> Instagram Channel
               </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* About FAQs */}
+      <section className="py-12 border-t border-border bg-card/30">
+        <div className="max-w-3xl mx-auto px-6">
+          <h2 id="about-faqs" className="font-display text-2xl text-foreground text-center mb-6">Frequently Asked Questions</h2>
+          <div className="space-y-4">
+            <div className="card p-5">
+              <h3 className="font-semibold text-foreground text-sm mb-1.5">Who runs Evenza Hospitality Services?</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">Evenza Hospitality Services is a brand of Shree Ji Company Pvt. Ltd., founded in Jaipur by Shlok Aggarwal (Founder &amp; Director) and Stuti Shukla (Co-Founder &amp; Operations Lead).</p>
+            </div>
+            <div className="card p-5">
+              <h3 className="font-semibold text-foreground text-sm mb-1.5">Does Evenza deploy its own trained manpower or subcontract to brokers?</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">Evenza recruits, verifies IDs, grooms, briefs, and supervises its own roster directly without casual labour brokers, providing on-site supervisors for bookings of 8 or more crew.</p>
+            </div>
+            <div className="card p-5">
+              <h3 className="font-semibold text-foreground text-sm mb-1.5">Can we book Evenza as an event manpower vendor for 2027 weddings and summits?</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">Yes. Evenza accepts advance 2027 bookings across Jaipur, Udaipur, Jodhpur, Delhi NCR, Mumbai, and 30+ Indian cities with GST billing under Shree Ji Company Pvt. Ltd.</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* Corporate Registration & Contact Block */}
-      <section className="py-14 border-t border-white/5 bg-card/20">
+      <section className="py-14 border-t border-border bg-card/50">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="font-display text-2xl text-foreground mb-3">Company Details &amp; Registration</h2>
           <p className="text-muted-foreground text-sm mb-6">
             <strong>Evenza Hospitality Services</strong> is a registered brand operating under <strong>Shree Ji Company Pvt. Ltd.</strong>
           </p>
           <div className="flex flex-wrap justify-center gap-6 text-xs text-muted-foreground">
-            <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-gold" /> Choti Chaupad, Jaipur, Rajasthan 302002</span>
-            <span className="flex items-center gap-1.5"><Phone className="w-3.5 h-3.5 text-gold" /> +91 91617 10849</span>
-            <span className="flex items-center gap-1.5"><Mail className="w-3.5 h-3.5 text-gold" /> indiaevenza@gmail.com</span>
+            <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-gold" aria-hidden="true" /> Choti Chaupad, Jaipur, Rajasthan 302002</span>
+            <span className="flex items-center gap-1.5"><Phone className="w-3.5 h-3.5 text-gold" aria-hidden="true" /> +91 91617 10849</span>
+            <span className="flex items-center gap-1.5"><Mail className="w-3.5 h-3.5 text-gold" aria-hidden="true" /> indiaevenza@gmail.com</span>
           </div>
 
-          <div className="mt-8 flex justify-center gap-4">
-            <Link to="/#contact" className="btn-primary px-6 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold">
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Link to="/contact" className="btn-primary rounded-full text-xs uppercase tracking-wider font-semibold px-6">
               Request Staffing Quote
             </Link>
-            <Link to="/portfolio" className="border border-border px-6 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold text-foreground hover:border-gold hover:text-gold transition-colors">
+            <Link to="/portfolio" className="btn-secondary rounded-full text-xs uppercase tracking-wider font-semibold px-6">
               View Event Portfolio
             </Link>
           </div>

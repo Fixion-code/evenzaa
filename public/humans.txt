@@ -14,7 +14,7 @@ Name: Evenza Hospitality Services
 Description: Event manpower, hospitality teams, volunteers & on-ground event support across India.
 Domain: https://evenzaa-sable.vercel.app/
 Email: indiaevenza@gmail.com
-Last update: 2026/08/20
+Last update: 2026/11/29
 Language: English
 Doctype: HTML5
 IDE: VS Code / Antigravity AI

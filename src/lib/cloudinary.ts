@@ -106,9 +106,15 @@ export function cloudinaryUrl(
 export function cloudinarySrcSet(
   publicId: string,
   widths: number[],
-  options: Omit<CloudinaryOptions, "width"> = {}
+  options: Omit<CloudinaryOptions, "width"> & { aspectRatio?: number } = {}
 ): string {
+  const { aspectRatio = 3 / 2, height, ...rest } = options;
   return widths
-    .map((w) => `${cloudinaryUrl(publicId, { ...options, width: w })} ${w}w`)
+    .map((w) => {
+      const targetHeight = height
+        ? Math.round((height / (widths[1] || widths[0] || 600)) * w)
+        : Math.round(w / aspectRatio);
+      return `${cloudinaryUrl(publicId, { ...rest, width: w, height: targetHeight })} ${w}w`;
+    })
     .join(", ");
 }

@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { ChevronDown, Search, ArrowRight, HelpCircle } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { ChevronDown, Search, HelpCircle } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 
 const ALL_FAQS = [
@@ -52,6 +51,11 @@ const ALL_FAQS = [
     a: "Yes. Every crew member undergoes strict identity verification and background vetting. All staff are deployed in formal, crisp event uniforms (black suits, bandhgala, or branded formal attire) and are supervised directly by experienced Evenza team leaders.",
   },
   {
+    category: "2027 Bookings",
+    q: "How early should I book an event manpower agency or vendor for 2027 events?",
+    a: "Evenza accepts 2027 crew bookings year-round. For 2027 peak wedding seasons or large summits at JECC Sitapura requiring 25+ staff, book 2 to 3 weeks ahead to reserve bilingual hostesses and supervisors; smaller Jaipur crews can deploy in 24 to 48 hours.",
+  },
+  {
     category: "Operations & Trust",
     q: "Does Evenza deploy crew outside Jaipur across Rajasthan and India?",
     a: "Yes. Evenza operates pan-India. We frequently manage deployments across Udaipur, Jodhpur, Pushkar, Kota, Delhi NCR, Mumbai, and Bengaluru, managing all travel and lodging logistics internally for consistent service quality.",
@@ -92,7 +96,7 @@ export function FAQPage() {
         "description": "Comprehensive FAQ on event manpower, wedding hospitality, corporate staffing, and volunteer jobs in Jaipur and India.",
         "isPartOf": { "@id": `${siteConfig.SITE_URL}/#website` },
         "datePublished": "2024-01-15",
-        "dateModified": "2026-10-29",
+        "dateModified": "2026-11-29",
         "breadcrumb": { "@id": `${url}#breadcrumb` },
         "mainEntity": ALL_FAQS.map((f) => ({
           "@type": "Question",
@@ -117,14 +121,14 @@ export function FAQPage() {
   return (
     <main id="main-content" className="pt-24 min-h-screen-dvh bg-background">
       <Helmet>
-        <title>Frequently Asked Questions (FAQ) | Evenza Event Manpower</title>
+        <title>Event Manpower FAQ | Hiring Staff &amp; 2027 Cost | Evenza</title>
         <meta
           name="description"
-          content="Get answers to common questions about hiring event manpower, wedding hospitality staff, volunteers, and event crews in Jaipur, Rajasthan, and pan-India."
+          content="Answers on hiring 2027 event manpower, hospitality staff, destination wedding crew ratios & volunteers in Jaipur, Rajasthan, and pan-India."
         />
         <meta name="robots" content="index, follow" />
         <meta name="date" content="2024-01-15" />
-        <meta name="last-modified" content="2026-10-29" />
+        <meta name="last-modified" content="2026-11-29" />
         <link rel="canonical" href={url} />
         <meta property="og:title" content="Evenza FAQ | Event Manpower &amp; Staffing Questions" />
         <meta property="og:description" content="Transparent answers regarding event manpower costs, deployment timelines, wedding staff ratios, and volunteer opportunities." />
@@ -133,16 +137,22 @@ export function FAQPage() {
         <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
       </Helmet>
 
-      {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="max-w-4xl mx-auto px-6 pt-4 pb-2">
-        <ol className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <li><Link to="/" className="hover:text-gold transition-colors">Home</Link></li>
-          <li className="text-gold">› FAQ</li>
+      {/* Breadcrumbs */}
+      <nav aria-label="Breadcrumbs" className="breadcrumb-trail max-w-4xl mx-auto px-6 pt-4 pb-2">
+        <ol className="flex flex-wrap items-center text-xs text-muted-foreground list-none p-0 m-0">
+          <li>
+            <Link to="/" className="hover:text-gold underline-offset-4 hover:underline py-1 inline-block">
+              Home
+            </Link>
+          </li>
+          <li aria-current="page" className="text-foreground font-medium py-1 inline-block">
+            FAQ
+          </li>
         </ol>
       </nav>
 
       {/* Hero Section */}
-      <section className="py-12 md:py-16 border-b border-white/5">
+      <section className="py-12 md:py-16 border-b border-border">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <span className="text-xs uppercase tracking-[0.25em] text-gold font-semibold mb-3 block">
             Knowledge Base &amp; Answers
@@ -151,7 +161,7 @@ export function FAQPage() {
             Frequently Asked <span className="text-gold italic">Questions</span>
           </h1>
           <p className="text-xs text-muted-foreground mb-4">
-            <time dateTime="2026-10-29">Updated 29 October 2026</time> · Complete Event Staffing Guide
+            <time dateTime="2026-11-29">Updated 29 November 2026</time> · 2026–2027 Staffing Guide
           </p>
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
             Everything you need to know about hiring event manpower, hospitality teams, destination wedding crew, and volunteering opportunities in Jaipur and India.
@@ -159,13 +169,17 @@ export function FAQPage() {
 
           {/* Search Box */}
           <div className="mt-8 max-w-md mx-auto relative">
-            <Search className="w-4 h-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <label htmlFor="faq-search" className="sr-only">
+              Search frequently asked questions
+            </label>
+            <Search className="w-4 h-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
             <input
-              type="text"
+              id="faq-search"
+              type="search"
               placeholder="Search questions (e.g. pricing, weddings, staff count)..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-card border border-border text-foreground text-sm focus:outline-none focus:border-gold/60"
+              className="w-full pl-10 pr-4 py-2.5 min-h-[44px] rounded-full bg-card border border-border text-foreground text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
           </div>
 
@@ -174,10 +188,11 @@ export function FAQPage() {
             {categories.map((cat) => (
               <button
                 key={cat}
+                type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                className={`px-4 py-2 min-h-[40px] rounded-full text-xs font-semibold border transition-colors ${
                   activeCategory === cat
-                    ? "bg-gold text-black border-gold"
+                    ? "bg-gold text-gold-foreground border-gold"
                     : "border-border text-muted-foreground hover:border-gold/40 hover:text-foreground"
                 }`}
               >
@@ -194,33 +209,31 @@ export function FAQPage() {
           <div className="space-y-4">
             {filtered.map((item, idx) => {
               const isOpen = openIndices.includes(idx);
+              const panelId = `faq-panel-${idx}`;
               return (
-                <div key={idx} className="card rounded-xl overflow-hidden border border-border">
-                  <button
-                    onClick={() => toggleIndex(idx)}
-                    className="w-full flex items-center justify-between gap-4 p-5 text-left hover:bg-muted/30 transition-colors"
-                    aria-expanded={isOpen}
+                <div key={item.q} className="card rounded-xl overflow-hidden border border-border">
+                  <h3 className="m-0">
+                    <button
+                      type="button"
+                      onClick={() => toggleIndex(idx)}
+                      className="w-full flex items-center justify-between gap-4 p-5 min-h-[56px] text-left hover:bg-muted/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                    >
+                      <span className="font-medium text-foreground text-base leading-snug">{item.q}</span>
+                      <ChevronDown
+                        className={`w-5 h-5 text-gold shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </h3>
+                  <div
+                    id={panelId}
+                    hidden={!isOpen}
+                    className={`px-5 pb-5 pt-2 border-t border-border/60 ${isOpen ? "block" : "hidden"}`}
                   >
-                    <span className="font-medium text-foreground text-base leading-snug">{item.q}</span>
-                    <ChevronDown
-                      className={`w-5 h-5 text-gold shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
-                    />
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        key="content"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25, ease: "easeInOut" }}
-                      >
-                        <div className="px-5 pb-5 pt-1 text-sm text-muted-foreground leading-relaxed border-t border-border/50">
-                          {item.a}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{item.a}</p>
+                  </div>
                 </div>
               );
             })}
@@ -234,20 +247,20 @@ export function FAQPage() {
 
           {/* Bottom Help Card */}
           <div className="card p-6 mt-12 text-center bg-card/40">
-            <HelpCircle className="w-8 h-8 text-gold mx-auto mb-3" />
+            <HelpCircle className="w-8 h-8 text-gold mx-auto mb-3" aria-hidden="true" />
             <h2 className="font-display text-xl text-foreground mb-1">Have a specific question not covered here?</h2>
-            <p className="text-xs text-muted-foreground mb-4 max-w-md mx-auto">
+            <p className="text-xs sm:text-sm text-muted-foreground mb-4 max-w-md mx-auto">
               Our Jaipur team is available 7 days a week to advise on staffing numbers, roles, and event logistics.
             </p>
-            <div className="flex justify-center gap-3">
-              <Link to="/contact" className="btn-primary px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider">
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link to="/contact" className="btn-primary px-5 py-2.5 min-h-[44px] inline-flex items-center rounded-full text-xs font-semibold uppercase tracking-wider">
                 Contact Operations
               </Link>
               <a
                 href={siteConfig.whatsappUrl}
                 target="_blank"
-                rel="noreferrer"
-                className="border border-border px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider text-foreground hover:border-gold hover:text-gold transition-colors"
+                rel="noopener noreferrer"
+                className="border border-border px-5 py-2.5 min-h-[44px] inline-flex items-center rounded-full text-xs font-semibold uppercase tracking-wider text-foreground hover:border-gold hover:text-gold transition-colors"
               >
                 Chat on WhatsApp
               </a>

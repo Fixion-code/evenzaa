@@ -1,4 +1,3 @@
-import { motion, AnimatePresence } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { useState } from "react";
@@ -142,44 +141,30 @@ const FAQS = [
 
 // ──────────────────── SUB-COMPONENTS ────────────────────
 
-function FAQItem({ faq, index }: { faq: { q: string; a: string }; index: number }) {
-  const [open, setOpen] = useState(false);
+function FAQItem({ faq, defaultOpen = false }: { faq: { q: string; a: string }; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.05 }}
-      className="border border-white/10 rounded-xl overflow-hidden"
-    >
-      <button
-        onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center justify-between gap-4 p-5 text-left bg-card hover:bg-white/5 transition-colors duration-200"
-        aria-expanded={open}
-      >
-        <span className="font-medium text-foreground leading-snug">{faq.q}</span>
-        <ChevronDown
-          className={`w-5 h-5 text-gold flex-shrink-0 transition-transform duration-300 ${
-            open ? "rotate-180" : ""
-          }`}
-        />
-      </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            key="answer"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.28, ease: "easeInOut" }}
-          >
-            <div className="px-5 pb-5 pt-1 text-cream/70 leading-relaxed text-sm border-t border-white/5">
-              {faq.a}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
+    <div className="border border-border rounded-xl overflow-hidden bg-card">
+      <h3 className="m-0">
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="w-full min-h-[52px] flex items-center justify-between gap-4 p-5 text-left hover:bg-muted/40 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          aria-expanded={open}
+        >
+          <span className="font-medium text-foreground leading-snug text-base">{faq.q}</span>
+          <ChevronDown
+            aria-hidden="true"
+            className={`w-5 h-5 text-gold flex-shrink-0 transition-transform duration-200 ${
+              open ? "rotate-180" : ""
+            }`}
+          />
+        </button>
+      </h3>
+      <div className={`px-5 pb-5 pt-2 border-t border-border/60 ${open ? "block" : "hidden"}`}>
+        <p className="text-muted-foreground leading-relaxed text-sm">{faq.a}</p>
+      </div>
+    </div>
   );
 }
 
@@ -188,38 +173,51 @@ function FAQItem({ faq, index }: { faq: { q: string; a: string }; index: number 
 export function Volunteers() {
   const url = `${SITE}/volunteers`;
 
-  const pageJsonLd = {
+  const graphJsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: "Volunteer with Evenza | Event Volunteering Opportunities in India",
-    description:
-      "Join Evenza as an event volunteer. Genuine paid opportunities for freshers, students, and freelancers. Earn part-time, gain real event experience, and grow your career in the events industry.",
-    url,
-    publisher: {
-      "@type": "Organization",
-      name: "Evenza Hospitality Services",
-      url: SITE,
-    },
-  };
-
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE },
-      { "@type": "ListItem", position: 2, name: "Volunteer with Evenza", item: url },
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        "url": url,
+        "name": "Volunteer with Evenza | Paid Event Volunteering in India",
+        "description":
+          "Join Evenza as a paid event volunteer. Genuine opportunities for freshers, students, and freelancers with zero registration fees.",
+        "isPartOf": { "@id": `${SITE}/#website` },
+        "about": { "@id": `${SITE}/#organization` },
+        "datePublished": "2024-03-01",
+        "dateModified": "2026-11-29",
+        "breadcrumb": { "@id": `${url}#breadcrumb` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE },
+          { "@type": "ListItem", "position": 2, "name": "Volunteer with Evenza", "item": url },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        "mainEntity": FAQS.map((f) => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a },
+        })),
+      },
     ],
   };
 
   return (
-    <main className="pt-24 min-h-screen-dvh">
+    <main id="main-content" className="pt-24 min-h-screen-dvh">
       <Helmet>
-        <title>Volunteer with Evenza | Genuine Event Volunteering Jobs in India</title>
+        <title>Volunteer with Evenza | Event Volunteering India | Evenza</title>
         <meta
           name="description"
-          content="Join Evenza as a paid event volunteer. Real opportunities for freshers, students & freelancers. No fees, no scam — earn part-time, gain event experience, grow your network. Join our WhatsApp community."
+          content="Join Evenza as a paid event volunteer in Jaipur & India. Zero registration fees, real pay per event & certificates for freshers and college students."
         />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <link rel="canonical" href={url} />
         <meta property="og:title" content="Volunteer with Evenza | Genuine Event Volunteering in India" />
         <meta
@@ -233,177 +231,132 @@ export function Volunteers() {
           name="twitter:description"
           content="Genuine paid volunteering opportunities for freshers & students. Join the Evenza Volunteers WhatsApp community."
         />
-        <script type="application/ld+json">{JSON.stringify(pageJsonLd)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(graphJsonLd)}</script>
       </Helmet>
 
-      {/* ── Breadcrumb ── */}
-      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-6 lg:px-12 pt-4 pb-2">
-        <ol className="flex items-center gap-1.5 text-xs text-muted-foreground">
+      {/* Semantic Breadcrumb Navigation */}
+      <nav aria-label="Breadcrumbs" className="breadcrumb-trail max-w-7xl mx-auto px-6 lg:px-12 pt-4 pb-2">
+        <ol className="flex flex-wrap items-center text-xs text-muted-foreground list-none p-0 m-0">
           <li>
-            <Link to="/" className="hover:text-gold transition-colors">
+            <Link to="/" className="hover:text-gold underline-offset-4 hover:underline py-1 inline-block">
               Home
             </Link>
           </li>
-          <ChevronRight className="w-3 h-3" />
-          <li className="text-gold truncate max-w-[240px]">Volunteer with Evenza</li>
+          <li>
+            <Link to="/volunteers" aria-current="page" className="text-gold font-semibold py-1 inline-block">
+              Volunteer with Evenza
+            </Link>
+          </li>
         </ol>
       </nav>
 
-      {/* ── HERO ── */}
-      <section className="relative py-20 md:py-32 overflow-hidden">
-        {/* Ambient glows */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-background -z-10" />
-        <motion.div
-          animate={{ x: [0, 80, -80, 0], y: [0, -60, 60, 0], scale: [1, 1.15, 0.9, 1] }}
-          transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/3 left-1/4 w-[500px] h-[500px] rounded-full blur-[120px] pointer-events-none -z-10"
-          style={{ background: "rgba(200, 154, 66, 0.12)" }}
-        />
-        <motion.div
-          animate={{ x: [0, -60, 60, 0], y: [0, 80, -40, 0], scale: [1, 0.9, 1.1, 1] }}
-          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full blur-[100px] pointer-events-none -z-10"
-          style={{ background: "rgba(86, 98, 56, 0.15)" }}
+      {/* HERO — Visible immediately in SSR, zero heavy animated blurs */}
+      <section className="relative py-14 md:py-22 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 pointer-events-none"
+          style={{
+            background: "radial-gradient(ellipse 65% 50% at 50% 15%, hsl(var(--gold) / 0.08), transparent 70%)",
+          }}
         />
 
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center max-w-4xl mx-auto"
-          >
-            {/* Trust badge */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border gold-border text-gold text-xs tracking-widest uppercase mb-8"
-            >
-              <Shield className="w-3 h-3" /> 100% Genuine · No Fees Ever
-            </motion.div>
+          <div className="text-center max-w-4xl mx-auto">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border bg-card text-gold text-xs tracking-widest uppercase mb-6 font-medium">
+              <Shield className="w-3.5 h-3.5" aria-hidden="true" /> 100% Genuine · No Fees Ever
+            </div>
 
             <h1 className="font-display text-4xl sm:text-5xl md:text-7xl text-foreground mb-6 leading-tight">
               Volunteer With{" "}
               <span className="text-gold italic">Evenza</span>
             </h1>
 
-            <p className="text-xl md:text-2xl text-cream/80 font-medium mb-4">
+            <p className="text-xl md:text-2xl text-foreground font-medium mb-4">
               Real Events. Real Pay. Real Experience.
             </p>
 
-            <p className="text-base md:text-lg text-cream/60 leading-relaxed mb-4 max-w-3xl mx-auto">
+            <p className="answer-lead text-base md:text-lg text-muted-foreground leading-relaxed mb-4 max-w-3xl mx-auto">
               Are you a fresher, student, or freelancer looking for genuine event volunteering
-              opportunities? Tired of companies that ask you to pay a registration fee or
+              opportunities? Tired of agencies that ask you to pay a registration fee or
               ghost you after your application? You found the right place.
             </p>
 
-            <p className="text-base md:text-lg text-cream/60 leading-relaxed mb-12 max-w-3xl mx-auto">
-              Evenza is a registered event staffing company based in Jaipur that works across
-              India. We are always looking for enthusiastic individuals to join our volunteer
-              community — to work events, earn part-time, build real experience, and grow
-              into the events industry.
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-10 max-w-3xl mx-auto">
+              Evenza (Shree Ji Company Pvt. Ltd.) is a registered event staffing company based in Jaipur that operates across India, providing paid event gigs, supervised shifts, and verified experience certificates.
             </p>
 
-            {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <motion.a
+              <Link to="/join-our-team" className="btn-primary justify-center text-base">
+                Register Free Online <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+              <a
                 href={WHATSAPP_COMMUNITY}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-semibold text-white text-base transition-all duration-300 shadow-lg"
-                style={{ background: "linear-gradient(135deg, #25D366, #128C7E)" }}
+                className="inline-flex items-center justify-center gap-3 px-7 py-3 min-h-[48px] rounded-lg font-semibold text-white text-base bg-emerald-700 hover:bg-emerald-800 transition-colors shadow-md"
               >
-                <svg viewBox="0 0 24 24" className="w-5 h-5 fill-white flex-shrink-0">
+                <svg viewBox="0 0 24 24" className="w-5 h-5 fill-white flex-shrink-0" aria-hidden="true">
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
                 </svg>
-                Join Evenza Volunteers Community
-              </motion.a>
-
-              <motion.a
-                href={`tel:${PHONE_TEL}`}
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.97 }}
-                className="btn-secondary justify-center text-base"
-              >
-                <Phone className="w-4 h-4" />
+                Join Volunteers Community
+              </a>
+              <a href={`tel:${PHONE_TEL}`} className="btn-secondary justify-center text-base">
+                <Phone className="w-4 h-4" aria-hidden="true" />
                 Call Us: {PHONE}
-              </motion.a>
+              </a>
             </div>
 
-            {/* Small trust footnote */}
-            <p className="mt-6 text-xs text-cream/40">
-              Free to join · No registration fee · Paid opportunities · Real events
+            <p className="mt-6 text-xs text-muted-foreground">
+              Free to join · Zero registration fee · Shift pay in 48–72 hours · Real events
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* ── SCAM WARNING BANNER ── */}
+      {/* SCAM WARNING BANNER */}
       <section className="py-6">
         <div className="max-w-4xl mx-auto px-6 lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex gap-4 items-start p-5 rounded-2xl border border-red-500/30 bg-red-500/5"
-          >
-            <Shield className="w-6 h-6 text-red-400 flex-shrink-0 mt-0.5" />
+          <div className="flex gap-4 items-start p-5 rounded-2xl border border-red-600/35 bg-red-50 dark:bg-red-950/30">
+            <Shield className="w-6 h-6 text-red-700 dark:text-red-400 flex-shrink-0 mt-0.5" aria-hidden="true" />
             <div>
-              <p className="font-semibold text-red-400 mb-1">Important: Protect Yourself from Scams</p>
-              <p className="text-sm text-cream/60 leading-relaxed">
-                Evenza <strong className="text-cream/80">never charges a registration fee</strong> to
-                join as a volunteer. We do not ask for any deposit, advance payment, or
-                "training fee." If anyone contacts you claiming to be from Evenza and asks
-                for money — it is a scam. Contact us directly to verify any communication.
+              <p className="font-semibold text-red-700 dark:text-red-400 mb-1">Important: Protect Yourself from Scams</p>
+              <p className="text-sm text-foreground/85 leading-relaxed">
+                Evenza <strong>never charges a registration fee</strong> to join as a volunteer. We do not ask for any deposit, advance payment, or &ldquo;training fee.&rdquo; If anyone asks for money claiming to represent Evenza, do not pay — verify directly via {PHONE}.
               </p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* ── WHY VOLUNTEER WITH EVENZA ── */}
       <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border gold-border text-gold text-xs tracking-widest uppercase mb-6">
-              <Sparkles className="w-3 h-3" /> Why Join Us
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border bg-card text-gold text-xs tracking-widest uppercase mb-6 font-medium">
+              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" /> Why Join Us
             </div>
             <h2 className="font-display text-3xl md:text-5xl mb-4">
               What You Get By{" "}
               <span className="text-gold">Volunteering With Evenza</span>
             </h2>
-            <p className="text-cream/60 max-w-2xl mx-auto text-lg">
-              This isn't about filling seats. It's about building real skills, real connections,
-              and a real career path in one of India's most exciting industries.
+            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+              This isn&apos;t about filling seats. It&apos;s about building real skills, real connections,
+              and a real career path in one of India&apos;s most exciting industries.
             </p>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {BENEFITS.map((b, idx) => (
-              <motion.div
+              <div
                 key={idx}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.08 }}
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                className={`p-6 rounded-2xl border bg-gradient-to-br ${b.color} ${b.border} backdrop-blur-sm`}
+                className={`p-6 rounded-2xl border bg-gradient-to-br ${b.color} ${b.border} backdrop-blur-sm hover:-translate-y-1 transition-transform duration-200`}
               >
-                <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mb-4">
-                  <b.icon className="w-6 h-6 text-gold" />
+                <div className="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center mb-4">
+                  <b.icon className="w-6 h-6 text-gold" aria-hidden="true" />
                 </div>
                 <h3 className="font-display text-xl font-semibold mb-3 text-foreground">{b.title}</h3>
-                <p className="text-cream/65 text-sm leading-relaxed">{b.desc}</p>
-              </motion.div>
+                <p className="text-muted-foreground text-sm leading-relaxed">{b.desc}</p>
+              </div>
             ))}
           </div>
         </div>
@@ -412,37 +365,28 @@ export function Volunteers() {
       {/* ── HOW IT WORKS ── */}
       <section className="py-20 md:py-28 bg-muted/30">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
+          <div className="text-center mb-16">
             <h2 className="font-display text-3xl md:text-5xl mb-4">
               How It <span className="text-gold">Works</span>
             </h2>
-            <p className="text-cream/60 max-w-xl mx-auto">
+            <p className="text-muted-foreground max-w-xl mx-auto">
               Four simple steps from joining the community to working your first event.
             </p>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {HOW_IT_WORKS.map((step, idx) => (
-              <motion.div
+              <div
                 key={idx}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.12 }}
-                className="relative text-center p-8 rounded-2xl bg-card border border-white/5 hover:border-gold/20 transition-colors duration-300"
+                className="relative text-center p-8 rounded-2xl bg-card border border-border hover:border-gold/30 transition-colors duration-300"
               >
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-gold text-background font-bold text-xs flex items-center justify-center">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-gold text-gold-foreground font-bold text-xs flex items-center justify-center">
                   {step.step}
                 </div>
-                <step.icon className="w-8 h-8 text-gold mx-auto mb-4 mt-2" />
-                <h3 className="font-display text-lg mb-3">{step.title}</h3>
-                <p className="text-cream/60 text-sm leading-relaxed">{step.desc}</p>
-              </motion.div>
+                <step.icon className="w-8 h-8 text-gold mx-auto mb-4 mt-2" aria-hidden="true" />
+                <h3 className="font-display text-lg mb-3 text-foreground">{step.title}</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">{step.desc}</p>
+              </div>
             ))}
           </div>
         </div>
@@ -451,37 +395,28 @@ export function Volunteers() {
       {/* ── VOLUNTEER ROLES ── */}
       <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
+          <div className="text-center mb-16">
             <h2 className="font-display text-3xl md:text-5xl mb-4">
               Roles You Can <span className="text-gold">Work</span>
             </h2>
-            <p className="text-cream/60 max-w-2xl mx-auto">
+            <p className="text-muted-foreground max-w-2xl mx-auto">
               Evenza deploys volunteers in a range of roles across different event types.
               No prior experience is needed for most roles — we brief you before every event.
             </p>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {ROLES.map((role, idx) => (
-              <motion.div
+              <div
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.07 }}
-                className="bg-card p-6 rounded-2xl border border-white/5 flex gap-4 hover:border-gold/20 transition-colors duration-300"
+                className="bg-card p-6 rounded-2xl border border-border flex gap-4 hover:border-gold/30 transition-colors duration-300"
               >
-                <CheckCircle className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" />
+                <CheckCircle className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   <h3 className="font-semibold text-foreground mb-1">{role.title}</h3>
-                  <p className="text-cream/60 text-sm leading-relaxed">{role.desc}</p>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{role.desc}</p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -490,16 +425,11 @@ export function Volunteers() {
       {/* ── WHO SHOULD JOIN ── */}
       <section className="py-20 md:py-28 bg-muted/30">
         <div className="max-w-5xl mx-auto px-6 lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
+          <div className="text-center mb-16">
             <h2 className="font-display text-3xl md:text-5xl mb-4">
               This Is For <span className="text-gold">You</span> If…
             </h2>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-2 gap-4">
             {[
@@ -512,154 +442,163 @@ export function Volunteers() {
               { icon: Users, text: "You want to build a professional network in the events industry from day one" },
               { icon: Star, text: "You want experience that actually looks good on your CV — not just a certificate" },
             ].map((item, idx) => (
-              <motion.div
+              <div
                 key={idx}
-                initial={{ opacity: 0, x: idx % 2 === 0 ? -20 : 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.06 }}
-                className="flex items-start gap-3 p-4 rounded-xl bg-card border border-white/5 hover:border-gold/15 transition-colors"
+                className="flex items-start gap-3 p-4 rounded-xl bg-card border border-border hover:border-gold/25 transition-colors"
               >
-                <item.icon className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" />
-                <p className="text-cream/70 text-sm leading-relaxed">{item.text}</p>
-              </motion.div>
+                <item.icon className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" aria-hidden="true" />
+                <p className="text-muted-foreground text-sm leading-relaxed">{item.text}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── WHATSAPP COMMUNITY CTA (BIG) ── */}
+      {/* ── WHATSAPP COMMUNITY CTA ── */}
       <section className="py-20 md:py-28 relative overflow-hidden">
-        {/* Background glow */}
         <div
-          className="absolute inset-0 -z-10"
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(37,211,102,0.08) 0%, transparent 70%)",
+              "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(21,128,61,0.08) 0%, transparent 70%)",
           }}
         />
         <div className="max-w-3xl mx-auto px-6 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            {/* WhatsApp icon large */}
-            <motion.div
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              className="w-20 h-20 rounded-3xl mx-auto mb-8 flex items-center justify-center shadow-2xl"
-              style={{ background: "linear-gradient(135deg, #25D366, #128C7E)" }}
+          <div>
+            <div
+              aria-hidden="true"
+              className="w-20 h-20 rounded-3xl mx-auto mb-8 flex items-center justify-center shadow-xl bg-emerald-700 text-white"
             >
               <svg viewBox="0 0 24 24" className="w-10 h-10 fill-white">
                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
               </svg>
-            </motion.div>
+            </div>
 
             <h2 className="font-display text-3xl md:text-5xl mb-4">
               Join the <span className="text-gold">Evenza Volunteers</span> Community
             </h2>
-            <p className="text-cream/60 mb-4 leading-relaxed text-lg">
+            <p className="text-muted-foreground mb-4 leading-relaxed text-lg">
               This is our official WhatsApp community for volunteers across India. Join to get
               first-access notifications for upcoming events, connect with fellow volunteers,
               and stay updated on new opportunities.
             </p>
-            <p className="text-cream/50 mb-10 text-sm">
+            <p className="text-muted-foreground mb-10 text-sm">
               Free to join. No spam. Event alerts only. You can leave any time.
             </p>
 
-            <motion.a
+            <a
               href={WHATSAPP_COMMUNITY}
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center justify-center gap-3 px-10 py-5 rounded-2xl font-bold text-white text-lg transition-all duration-300 shadow-2xl mb-6"
-              style={{ background: "linear-gradient(135deg, #25D366, #128C7E)" }}
+              className="inline-flex items-center justify-center gap-3 px-10 py-4 min-h-[52px] rounded-2xl font-bold text-white text-lg bg-emerald-700 hover:bg-emerald-800 transition-colors shadow-xl mb-6"
             >
-              <svg viewBox="0 0 24 24" className="w-6 h-6 fill-white flex-shrink-0">
+              <svg viewBox="0 0 24 24" className="w-6 h-6 fill-white flex-shrink-0" aria-hidden="true">
                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
               </svg>
               Open WhatsApp Community →
-            </motion.a>
+            </a>
 
-            <p className="text-xs text-cream/30">
+            <p className="text-xs text-muted-foreground">
               Community link:{" "}
               <a
                 href={WHATSAPP_COMMUNITY}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gold/60 hover:text-gold transition-colors break-all"
+                className="text-gold hover:underline transition-colors break-all"
               >
                 {WHATSAPP_COMMUNITY}
               </a>
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* ── FAQ ── */}
       <section className="py-20 md:py-28 bg-muted/30" aria-label="Frequently Asked Questions">
         <div className="max-w-3xl mx-auto px-6 lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
+          <div className="text-center mb-12">
             <h2 className="font-display text-3xl md:text-4xl mb-4">
               Frequently Asked <span className="text-gold">Questions</span>
             </h2>
-            <p className="text-cream/60">
+            <p className="text-muted-foreground">
               Everything freshers, students, and freelancers ask us about volunteering with Evenza.
             </p>
-          </motion.div>
+          </div>
           <div className="space-y-3">
             {FAQS.map((faq, idx) => (
-              <FAQItem key={idx} faq={faq} index={idx} />
+              <FAQItem key={idx} faq={faq} defaultOpen={idx === 0} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── RELATED PAGES ── */}
+      {/* PAN-INDIA VOLUNTEERING HUB LINKS (Eliminates all volunteering crawl islands) */}
       <section className="py-12 md:py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <h2 className="font-display text-2xl md:text-3xl text-center mb-10">
-            Explore Related <span className="text-gold">Services</span>
+          <h2 className="font-display text-2xl md:text-3xl text-center mb-4">
+            Volunteering &amp; Student Gigs Across <span className="text-gold">India</span>
           </h2>
-          <div className="flex flex-wrap justify-center gap-3">
+          <p className="text-center text-muted-foreground text-sm mb-8 max-w-2xl mx-auto">
+            Explore city and state event crew communities, student internships, and paid hospitality openings near your campus.
+          </p>
+          <div className="flex flex-wrap justify-center gap-2.5">
             {[
+              { label: "Volunteering in Jaipur", path: "/volunteering-jaipur" },
               { label: "Event Volunteers Jaipur", path: "/event-volunteers-jaipur" },
+              { label: "Event Internship Jaipur", path: "/event-internship-jaipur" },
+              { label: "Part-Time Event Jobs Jaipur", path: "/part-time-event-jobs-jaipur" },
+              { label: "Volunteering Rajasthan", path: "/volunteering-rajasthan" },
+              { label: "Freelance Work Rajasthan", path: "/freelance-event-work-rajasthan" },
+              { label: "Volunteering Delhi", path: "/volunteering-delhi" },
+              { label: "Volunteering Mumbai", path: "/volunteering-mumbai" },
+              { label: "Volunteering Bengaluru", path: "/volunteering-bengaluru" },
+              { label: "Volunteering Hyderabad", path: "/volunteering-hyderabad" },
+              { label: "Volunteering Chennai", path: "/volunteering-chennai" },
+              { label: "Volunteering Kolkata", path: "/volunteering-kolkata" },
+              { label: "Volunteering Pune", path: "/volunteering-pune" },
+              { label: "Volunteering Ahmedabad", path: "/volunteering-ahmedabad" },
+              { label: "Volunteering Chandigarh", path: "/volunteering-chandigarh" },
+              { label: "Volunteering Lucknow", path: "/volunteering-lucknow" },
+              { label: "Volunteering Goa", path: "/volunteering-goa" },
+              { label: "Volunteering Maharashtra", path: "/volunteering-maharashtra" },
+              { label: "Volunteering Karnataka", path: "/volunteering-karnataka" },
+              { label: "Volunteering Tamil Nadu", path: "/volunteering-tamil-nadu" },
+              { label: "Volunteering West Bengal", path: "/volunteering-west-bengal" },
+              { label: "Volunteering Gujarat", path: "/volunteering-gujarat" },
+              { label: "Volunteering Punjab", path: "/volunteering-punjab" },
+              { label: "Volunteering Uttar Pradesh", path: "/volunteering-uttar-pradesh" },
+              { label: "Volunteering India", path: "/volunteering-india" },
+              { label: "Event Jobs for Students", path: "/event-jobs-students" },
+              { label: "Part-Time Event Work", path: "/part-time-event-work" },
+              { label: "Freelance Event Work India", path: "/freelance-event-work-india" },
+              { label: "Join Our Team Form", path: "/join-our-team" },
               { label: "Event Manpower Jaipur", path: "/event-manpower-jaipur" },
-              { label: "Corporate Event Staffing", path: "/corporate-event-staffing-jaipur" },
-              { label: "Exhibition Staff Jaipur", path: "/exhibition-staff-jaipur" },
-              { label: "Event Staffing Rajasthan", path: "/event-staffing-rajasthan" },
-              { label: "Hospitality Team Jaipur", path: "/hospitality-team-jaipur" },
+              { label: "Event Manpower Rajasthan", path: "/event-manpower-rajasthan" },
             ].map((rp) => (
               <Link
                 key={rp.path}
                 to={rp.path}
-                className="px-5 py-2.5 rounded-full border border-border hover:border-gold/50 hover:text-gold text-cream/70 transition-all duration-300 text-sm"
+                className="inline-flex items-center px-4 py-2.5 min-h-[44px] rounded-full border border-border bg-card hover:border-gold text-foreground hover:text-gold transition-colors text-xs sm:text-sm font-medium"
               >
-                {rp.label} <ChevronRight className="inline w-3 h-3 ml-1" />
+                {rp.label} <ChevronRight className="w-3.5 h-3.5 ml-1" aria-hidden="true" />
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── FINAL CTA ── */}
-      <section className="py-16 md:py-24 border-t border-white/5">
+      {/* FINAL CTA */}
+      <section className="py-16 md:py-24 border-t border-border">
         <div className="max-w-2xl mx-auto px-6 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border gold-border text-gold text-xs tracking-widest uppercase mb-6">
-            <Sparkles className="w-3 h-3" /> Ready to Start?
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border bg-card text-gold text-xs tracking-widest uppercase mb-6 font-medium">
+            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" /> Ready to Start?
           </div>
           <h2 className="font-display text-3xl md:text-4xl mb-4">
             Your First <span className="text-gold">Event</span> Is Waiting
           </h2>
-          <p className="text-cream/60 mb-10 leading-relaxed">
-            Join the community, watch for events near you, and show up. It's that simple.
+          <p className="text-muted-foreground mb-10 leading-relaxed">
+            Join the community, watch for events near you, and show up. It&apos;s that simple.
             Evenza has been the starting point for hundreds of event professionals across
             India — and it can be yours too.
           </p>
@@ -668,26 +607,25 @@ export function Volunteers() {
               href={WHATSAPP_COMMUNITY}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-semibold text-white text-base transition-all duration-300 shadow-lg hover:opacity-90"
-              style={{ background: "linear-gradient(135deg, #25D366, #128C7E)" }}
+              className="inline-flex items-center justify-center gap-3 px-8 py-3 min-h-[48px] rounded-xl font-semibold text-white text-base bg-emerald-700 hover:bg-emerald-800 transition-colors shadow-lg"
             >
-              <svg viewBox="0 0 24 24" className="w-5 h-5 fill-white flex-shrink-0">
+              <svg viewBox="0 0 24 24" className="w-5 h-5 fill-white flex-shrink-0" aria-hidden="true">
                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
               </svg>
               Join Volunteers Community
             </a>
             <a href={`tel:${PHONE_TEL}`} className="btn-secondary justify-center">
-              <Phone className="w-4 h-4 mr-2" /> Call {PHONE}
+              <Phone className="w-4 h-4" aria-hidden="true" /> Call {PHONE}
             </a>
           </div>
-          <p className="text-cream/40 text-xs">
+          <p className="text-muted-foreground text-xs">
             Or email us at{" "}
             <a href={`mailto:${EMAIL}`} className="text-gold hover:underline">
               {EMAIL}
             </a>
           </p>
-          <div className="mt-10 pt-8 border-t border-white/5">
-            <Link to="/" className="text-sm text-cream/50 hover:text-gold transition-colors">
+          <div className="mt-10 pt-8 border-t border-border">
+            <Link to="/" className="text-sm text-muted-foreground hover:text-gold transition-colors py-2 inline-block">
               ← Back to Evenza Home
             </Link>
           </div>

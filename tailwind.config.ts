@@ -1,8 +1,10 @@
 import type { Config } from "tailwindcss";
+import tailwindcssAnimate from "tailwindcss-animate";
 
 export default {
   darkMode: ["class"],
   content: [
+    "./index.html",
     "./pages/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
     "./app/**/*.{ts,tsx}",
@@ -41,6 +43,10 @@ export default {
         danger: "hsl(var(--danger) / <alpha-value>)",
         gold: "hsl(var(--gold) / <alpha-value>)",
         "gold-soft": "hsl(var(--gold-soft) / <alpha-value>)",
+        "gold-foreground": "hsl(var(--gold-foreground) / <alpha-value>)",
+        cream: "hsl(var(--cream) / <alpha-value>)",
+        coffee: "hsl(var(--coffee) / <alpha-value>)",
+        sky: "hsl(var(--sky) / <alpha-value>)",
         primary: {
           DEFAULT: "hsl(var(--primary) / <alpha-value>)",
           foreground: "hsl(var(--primary-foreground) / <alpha-value>)",
@@ -91,5 +97,5 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [tailwindcssAnimate],
 } satisfies Config;

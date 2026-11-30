@@ -32,37 +32,37 @@ export function Home() {
     "@type": "WebPage",
     "@id": `${homeUrl}#webpage`,
     url: homeUrl,
-    name: "Event Manpower & Hospitality Staff in Jaipur | Evenza",
-    description: "Hire trained event manpower, volunteers, and hospitality staff in Jaipur, Rajasthan, and across India. Fast deployment for weddings, corporate events, and expos.",
+    name: "Event Manpower Agency Jaipur (2027 Staff Vendor) | Evenza",
+    description: "Hire trained event manpower, hospitality teams, and volunteers in Jaipur & India for 2027 weddings, expos, concerts & corporate summits.",
     isPartOf: { "@id": `${SITE}/#website` },
     about: { "@id": `${SITE}/#organization` },
     datePublished: "2024-01-15",
-    dateModified: "2026-10-29",
+    dateModified: "2026-11-29",
     breadcrumb: { "@id": `${homeUrl}#breadcrumb` },
     speakable: {
       "@type": "SpeakableSpecification",
-      cssSelector: ["h1", ".hero-title", "#about", "#faq"],
+      cssSelector: ["h1", ".hero-title", ".answer-lead", "#about", "#faq"],
     },
   };
 
   return (
     <main id="main-content">
       <Helmet>
-        <title>Event Manpower &amp; Hospitality Staff in Jaipur | Evenza</title>
+        <title>Event Manpower Agency Jaipur (2027 Staff) | Evenza</title>
         <meta
           name="description"
-          content="Hire trained event manpower, volunteers, and hospitality staff in Jaipur, Rajasthan, and across India. Fast deployment for weddings, corporate events, and expos."
+          content="Hire trained event manpower, volunteers & hospitality staff in Jaipur and pan-India for 2027 weddings, corporate summits & expos. Quote in 2 hours."
         />
         <link rel="canonical" href={homeUrl} />
-        <meta property="og:title" content="Event Manpower &amp; Hospitality Staff in Jaipur | Evenza" />
+        <meta property="og:title" content="Event Manpower Agency Jaipur (2027 Staff) | Evenza" />
         <meta
           property="og:description"
-          content="Hire trained event manpower, volunteers, and hospitality staff in Jaipur and pan-India. Fast deployment for weddings, corporate summits, and expos."
+          content="Hire trained event manpower, volunteers, and hospitality staff in Jaipur and pan-India for 2027 weddings, corporate summits, and expos."
         />
         <meta property="og:url" content={homeUrl} />
         <meta property="og:type" content="website" />
         <meta name="date" content="2024-01-15" />
-        <meta name="last-modified" content="2026-10-29" />
+        <meta name="last-modified" content="2026-11-29" />
         <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
         <script type="application/ld+json">{JSON.stringify(webPageJsonLd)}</script>
       </Helmet>

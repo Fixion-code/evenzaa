@@ -1,39 +1,11 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, Phone, X, MessageSquare } from "lucide-react";
-import { WHATSAPP, PHONE_TEL } from "@/lib/constants";
-import { toast } from "sonner";
+import { WHATSAPP, PHONE_TEL, PHONE } from "@/lib/constants";
+import { Analytics } from "@/lib/analytics";
 
 export function FloatingContact() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isRedirecting, setIsRedirecting] = useState(false);
 
-  const handleWhatsAppRedirect = () => {
-    setIsRedirecting(true);
-    toast.success("Connecting to WhatsApp...", {
-      description: "Redirecting you to our chat securely.",
-      icon: <MessageCircle className="w-4 h-4 text-green-500" />,
-    });
-    
-    setTimeout(() => {
-      window.open(`https://wa.me/${WHATSAPP}`, "_blank");
-      setIsRedirecting(false);
-      setIsOpen(false);
-    }, 1200);
-  };
-
-  const handleCallRedirect = () => {
-    toast.info("Initiating call...", {
-      description: "Opening your phone dialer.",
-      icon: <Phone className="w-4 h-4 text-blue-500" />,
-    });
-    setTimeout(() => {
-      window.location.href = `tel:${PHONE_TEL}`;
-      setIsOpen(false);
-    }, 800);
-  };
-
-  // Close when clicking outside or hitting Escape
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIsOpen(false);
@@ -43,90 +15,66 @@ export function FloatingContact() {
   }, []);
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.9 }}
-            transition={{ duration: 0.2 }}
-            className="flex flex-col gap-3"
+    <aside
+      aria-label="Quick contact options"
+      className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3"
+    >
+      {isOpen && (
+        <div
+          id="floating-contact-menu"
+          className="flex flex-col gap-2.5 animate-in fade-in slide-in-from-bottom-2 duration-150"
+        >
+          {/* Direct WhatsApp Link (no setTimeout popup blocker!) */}
+          <a
+            href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
+              "Hi Evenza! I would like to enquire about event manpower requirements."
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => {
+              Analytics.clickWhatsApp("floating_fab");
+              setIsOpen(false);
+            }}
+            className="flex items-center gap-3 bg-card text-foreground px-4 min-h-[48px] rounded-full shadow-lg border border-border hover:border-emerald-700 transition-colors"
           >
-            {/* WhatsApp Option */}
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={handleWhatsAppRedirect}
-              disabled={isRedirecting}
-              className="flex items-center gap-3 bg-card text-foreground px-4 py-3 rounded-full shadow-lg border border-border hover:border-green-500 hover:text-green-600 transition-colors group relative overflow-hidden"
-            >
-              <div className="absolute inset-0 bg-green-500/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
-              <div className="w-8 h-8 rounded-full bg-green-500 text-white flex items-center justify-center relative z-10 shrink-0">
-                {isRedirecting ? (
-                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                ) : (
-                  <MessageCircle className="w-4 h-4" />
-                )}
-              </div>
-              <span className="font-medium text-sm pr-2 relative z-10">WhatsApp Us</span>
-            </motion.button>
+            <span className="w-8 h-8 rounded-full bg-emerald-700 text-white flex items-center justify-center shrink-0">
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+            </span>
+            <span className="font-medium text-sm pr-1">WhatsApp Us</span>
+          </a>
 
-            {/* Call Option */}
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={handleCallRedirect}
-              className="flex items-center gap-3 bg-card text-foreground px-4 py-3 rounded-full shadow-lg border border-border hover:border-blue-500 hover:text-blue-600 transition-colors group relative overflow-hidden"
-            >
-              <div className="absolute inset-0 bg-blue-500/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
-              <div className="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center relative z-10 shrink-0">
-                <Phone className="w-4 h-4" />
-              </div>
-              <span className="font-medium text-sm pr-2 relative z-10">Call Us</span>
-            </motion.button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          {/* Direct Phone Call Link */}
+          <a
+            href={`tel:${PHONE_TEL}`}
+            onClick={() => {
+              Analytics.clickCall("floating_fab", PHONE);
+              setIsOpen(false);
+            }}
+            className="flex items-center gap-3 bg-card text-foreground px-4 min-h-[48px] rounded-full shadow-lg border border-border hover:border-blue-700 transition-colors"
+          >
+            <span className="w-8 h-8 rounded-full bg-blue-700 text-white flex items-center justify-center shrink-0">
+              <Phone className="w-4 h-4" aria-hidden="true" />
+            </span>
+            <span className="font-medium text-sm pr-1">Call {PHONE}</span>
+          </a>
+        </div>
+      )}
 
-      {/* Main FAB */}
-      <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => setIsOpen(!isOpen)}
-        aria-label={isOpen ? "Close contact options" : "Open contact options"}
+      {/* High-contrast accessible Main FAB (light: white on bronze-gold, dark: dark ink on champagne-gold) */}
+      <button
+        type="button"
+        onClick={() => setIsOpen((v) => !v)}
+        aria-label={isOpen ? "Close contact options" : "Open quick contact options"}
         aria-expanded={isOpen}
-        className="w-14 h-14 rounded-full bg-gold text-white shadow-xl shadow-gold/20 flex items-center justify-center relative z-10 hover:shadow-gold/40 transition-shadow duration-300"
+        aria-controls="floating-contact-menu"
+        className="w-14 h-14 rounded-full bg-gold text-gold-foreground shadow-xl flex items-center justify-center hover:opacity-95 transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
-        <AnimatePresence mode="wait">
-          {isOpen ? (
-            <motion.div
-              key="close"
-              initial={{ rotate: -90, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
-              exit={{ rotate: 90, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <X className="w-6 h-6" />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="chat"
-              initial={{ rotate: 90, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
-              exit={{ rotate: -90, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <MessageSquare className="w-6 h-6" />
-            </motion.div>
-          )}
-        </AnimatePresence>
-        
-        {/* Pulsing ring behind the button */}
-        {!isOpen && (
-          <div className="absolute inset-0 rounded-full border-2 border-gold animate-ping opacity-20" />
+        {isOpen ? (
+          <X className="w-6 h-6" aria-hidden="true" />
+        ) : (
+          <MessageSquare className="w-6 h-6" aria-hidden="true" />
         )}
-      </motion.button>
-    </div>
+      </button>
+    </aside>
   );
 }

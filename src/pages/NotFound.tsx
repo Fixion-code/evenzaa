@@ -1,16 +1,26 @@
+import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Home, ArrowRight } from "lucide-react";
-import { useLocation } from "react-router-dom";
 
 export default function NotFound() {
   const { pathname } = useLocation();
+  const [clientPath, setClientPath] = useState<string | null>(null);
+  const SITE = "https://evenzaa-sable.vercel.app";
+
+  useEffect(() => {
+    setClientPath(pathname);
+  }, [pathname]);
 
   return (
-    <main className="min-h-screen-dvh flex items-center justify-center bg-background px-6">
+    <main id="main-content" className="min-h-screen-dvh flex items-center justify-center bg-background px-6 pt-24">
       <Helmet>
-        <title>Page Not Found | Evenza Hospitality Services</title>
-        <meta name="robots" content="noindex, follow" />
+        <title>404 Page Not Found | Evenza Hospitality Services</title>
+        <meta name="description" content="The requested page could not be found on Evenza Hospitality Services. Explore event manpower, wedding hospitality, and staffing services in Jaipur and India." />
+        <meta name="robots" content="noindex, nofollow" />
+        <meta property="og:title" content="404 Page Not Found | Evenza Hospitality Services" />
+        <meta property="og:description" content="Requested page not found on Evenza Hospitality Services." />
+        <meta property="og:type" content="website" />
       </Helmet>
 
       <div className="text-center max-w-lg">
@@ -21,11 +31,17 @@ export default function NotFound() {
           Page Not Found
         </h1>
         <p className="text-muted-foreground mb-3 leading-relaxed">
-          The page{" "}
-          <code className="text-xs bg-card px-2 py-0.5 rounded border border-border">
-            {pathname}
-          </code>{" "}
-          doesn't exist or may have been moved.
+          {clientPath ? (
+            <>
+              The page{" "}
+              <code className="text-xs bg-card px-2 py-0.5 rounded border border-border">
+                {clientPath}
+              </code>{" "}
+              doesn&apos;t exist or may have been moved.
+            </>
+          ) : (
+            "The page you requested doesn't exist or may have been moved."
+          )}
         </p>
         <p className="text-muted-foreground/60 text-sm mb-10">
           Looking for event manpower or hospitality staff? Head back to the homepage. +91 91617 10849

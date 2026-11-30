@@ -1,17 +1,16 @@
-import { useState } from "react";
+import { useState, useId } from "react";
 import { Helmet } from "react-helmet-async";
-import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
 
 const HOME_FAQS = [
   {
     q: "What is event manpower and why do you need it?",
-    a: "Event manpower refers to trained, professional staff deployed on-ground at events to handle operations, logistics, guest management, and hospitality. Whether it's a 50-person corporate dinner or a 10,000-person rally, you need reliable crew — runners, supervisors, F&B service, porters, and show-flow managers — to deliver a seamless experience. Evenza provides vetted, uniformed, and supervised event manpower across Jaipur, Rajasthan, and all of India.",
+    a: "Event manpower refers to trained, professional staff deployed on-ground at events to handle operations, logistics, guest management, and hospitality. Whether it is a 50-person corporate dinner or a 10,000-person rally, you need reliable crew — runners, supervisors, F&B service, porters, and show-flow managers — to deliver a smooth experience. Evenza provides vetted, uniformed, and supervised event manpower across Jaipur, Rajasthan, and all of India.",
   },
   {
     q: "How do I hire event staff or volunteers in Jaipur?",
-    a: "Hiring event staff in Jaipur is simple with Evenza. Share your event date, location, number of staff needed, and roles required. We respond within hours with a detailed staffing plan and transparent pricing. Our crew is trained, background-checked, and deployed with a dedicated on-ground supervisor. No middlemen, no hidden costs — just professional event manpower ready to deliver.",
+    a: "Hiring event staff in Jaipur is simple with Evenza. Share your event date, location, number of staff needed, and roles required. We respond within 2 hours with a detailed staffing plan and transparent pricing. Our crew is trained, background-checked, and deployed with a dedicated on-ground supervisor — zero middlemen and zero hidden costs.",
   },
   {
     q: "What types of events does Evenza provide manpower for?",
@@ -19,80 +18,96 @@ const HOME_FAQS = [
   },
   {
     q: "How is Evenza different from other manpower agencies in Jaipur?",
-    a: "Evenza is not a typical manpower agency. We are a founder-led, Jaipur-based event staffing company that directly trains and deploys crew without middlemen. Every deployment includes a dedicated on-ground supervisor. Our crew is vetted, uniformed, and briefed specifically for your event. We serve premium clients at venues like Rambagh Palace, City Palace, JECC, and heritage properties across Rajasthan.",
+    a: "Evenza is not a typical casual-labour contractor. We are a founder-led, Jaipur-based event staffing company (Shree Ji Company Pvt. Ltd.) that directly screens, trains, and deploys crew without middlemen. Every booking of 8+ staff includes a dedicated on-ground supervisor, and our team serves heritage properties and venues such as Rambagh Palace, City Palace, and JECC Sitapura.",
   },
   {
     q: "What is the cost of hiring event manpower in Jaipur?",
-    a: "Pricing depends on the type of role, number of staff, event duration, and complexity. Evenza offers transparent, competitive rates with no hidden fees. Most clients receive a detailed proposal within a few hours of enquiry. Contact us via WhatsApp or phone for a free, no-obligation quote for your event.",
+    a: "Standard Jaipur rates start around ₹800–₹1,200/day for volunteers, ₹1,500–₹2,500/day for hospitality hostesses, ₹1,200–₹2,000/day for concert backstage crew, and ₹2,500–₹4,500/day for senior tour managers. Most clients receive an itemized quote within 2 hours of enquiry with zero hidden fees.",
   },
   {
     q: "How can I volunteer or get part-time event work with Evenza?",
-    a: "If you're a student, fresher, or professional looking for part-time event work, volunteering opportunities, or freelance event jobs in Jaipur and Rajasthan, join Evenza's volunteer community. We offer paid event gigs, flexible schedules, professional training, and experience at top events. Sign up on our volunteers page or join our WhatsApp group for instant updates on upcoming opportunities.",
+    a: "If you are a student, fresher, or freelancer looking for paid part-time event work in Jaipur and across India, join the Evenza Crew desk. Registration is 100% free with zero deposits, shift payouts release within 48–72 hours after wrap-up, and you earn verified work experience certificates.",
+  },
+  {
+    q: "Can we book Evenza as an event manpower agency & vendor for 2027 events?",
+    a: "Yes. Evenza accepts advance 2027 manpower bookings for weddings, corporate summits at JECC Sitapura, expos, and concerts in Jaipur and 30+ cities. You work directly with founder-led teams, GST-compliant billing under Shree Ji Company Pvt. Ltd., and guaranteed supervisor coverage.",
   },
   {
     q: "Does Evenza provide hospitality teams for destination weddings in Rajasthan?",
-    a: "Yes. Destination wedding hospitality is one of Evenza's core specialities. We deploy trained hospitality teams — including shadow staff, VIP handlers, F&B service crew, porters, and logistics coordinators — for royal weddings at Rajasthan's heritage venues. From mehendi to reception, our team ensures every guest is cared for with grace and precision.",
+    a: "Yes. Destination wedding hospitality is one of Evenza's core specialities. We deploy trained hospitality teams — including shadow staff, VIP handlers, airport welcome executives, hotel check-in desks, luggage porters, and logistics coordinators — for royal weddings across Rajasthan.",
   },
   {
     q: "Can Evenza deploy event crew outside Jaipur and Rajasthan?",
-    a: "Absolutely. Evenza is pan-India deployable. We manage travel, stay, and food for our crew, delivering the same quality of service whether the event is in Delhi, Mumbai, Goa, Bengaluru, or any other city. Our local Jaipur base gives us cost and coordination advantages for events anywhere in India.",
+    a: "Yes. Evenza deploys crew pan-India across 30+ cities. We manage travel, stay, and meals for our team on outstation engagements, delivering uniform standards whether the event is in Jaipur, Delhi, Mumbai, Goa, Bengaluru, or Hyderabad.",
   },
 ];
 
-function FAQAccordionItem({ faq, index }: { faq: typeof HOME_FAQS[0]; index: number }) {
+function FAQAccordionItem({
+  faq,
+  index,
+}: {
+  faq: (typeof HOME_FAQS)[0];
+  index: number;
+}) {
   const [open, setOpen] = useState(index === 0);
+  const buttonId = useId();
+  const panelId = useId();
+
   return (
-    <div className="border border-border rounded-xl overflow-hidden">
-      <button
-        onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center justify-between gap-4 p-5 text-left bg-card hover:bg-muted/50 transition-colors duration-200"
-        aria-expanded={open}
+    <div className="border border-border rounded-xl overflow-hidden bg-card">
+      <h3 id={`faq-q-${index + 1}`} className="m-0">
+        <button
+          id={buttonId}
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="w-full min-h-[52px] flex items-center justify-between gap-4 p-5 text-left hover:bg-muted/50 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          aria-expanded={open}
+          aria-controls={panelId}
+        >
+          <span className="font-medium text-foreground leading-snug text-base">
+            {faq.q}
+          </span>
+          <ChevronDown
+            className={`w-5 h-5 text-gold flex-shrink-0 transition-transform duration-200 ${
+              open ? "rotate-180" : ""
+            }`}
+            aria-hidden="true"
+          />
+        </button>
+      </h3>
+      <div
+        id={panelId}
+        role="region"
+        aria-labelledby={buttonId}
+        className={`px-5 pb-5 pt-2 border-t border-border/60 ${open ? "block" : "hidden"}`}
       >
-        <h3 id={`faq-q-${index + 1}`} className="font-medium text-foreground leading-snug text-base">{faq.q}</h3>
-        <ChevronDown
-          className={`w-5 h-5 text-gold flex-shrink-0 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
-        />
-      </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            key="answer"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.28, ease: "easeInOut" }}
-          >
-            <div className="px-5 pb-5 pt-2 border-t border-border">
-              <p className="text-muted-foreground leading-relaxed text-sm">
-                {faq.a}
-              </p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        <p className="text-muted-foreground leading-relaxed text-sm">{faq.a}</p>
+      </div>
     </div>
   );
 }
 
 export function HomeFAQ() {
-  // FAQPage JSON-LD for Google "People Also Ask" and featured snippets
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "description": "Frequently asked questions about hiring event manpower, hospitality staff, and event volunteers in Jaipur and across India with Evenza.",
-    "mainEntity": HOME_FAQS.map((faq) => ({
+    description:
+      "Frequently asked questions about hiring event manpower, hospitality staff, and event volunteers in Jaipur and across India with Evenza.",
+    mainEntity: HOME_FAQS.map((faq) => ({
       "@type": "Question",
-      "name": faq.q,
-      "text": faq.q,
-      "acceptedAnswer": {
+      name: faq.q,
+      acceptedAnswer: {
         "@type": "Answer",
-        "text": faq.a,
+        text: faq.a,
       },
     })),
   };
 
   return (
-    <section id="faq" className="section-padding bg-gradient-to-b from-background to-section-bg">
+    <section
+      id="faq"
+      className="section-padding bg-gradient-to-b from-background to-section-bg"
+    >
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
       </Helmet>
@@ -105,7 +120,7 @@ export function HomeFAQ() {
             <span className="italic text-gold">event manpower</span>
           </>
         }
-        sub="Get answers to the most common questions about hiring event staff, volunteers, and hospitality teams in Jaipur and across India."
+        sub="Get clear answers about pricing, deployment timelines, wedding staffing ratios, and volunteer programs in Jaipur and pan-India."
       />
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6">

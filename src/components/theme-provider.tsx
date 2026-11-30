@@ -26,9 +26,14 @@ export function ThemeProvider({
   storageKey = "evenza-theme",
   ...props
 }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(
-    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme
-  )
+  const [theme, setTheme] = useState<Theme>(defaultTheme)
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem(storageKey) as Theme | null
+    if (saved) {
+      setTheme((prev) => (saved !== prev ? saved : prev))
+    }
+  }, [storageKey])
 
   useEffect(() => {
     const root = window.document.documentElement

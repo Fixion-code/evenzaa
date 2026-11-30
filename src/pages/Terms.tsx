@@ -18,28 +18,29 @@ export function Terms() {
       <Helmet>
         <title>Terms of Service | Evenza Hospitality Services</title>
         <meta name="description" content="Terms of service for Evenza Hospitality Services. Read about our event manpower deployment policies, booking terms, and service agreements." />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <link rel="canonical" href={`${SITE}/terms`} />
         <meta property="og:title" content="Terms of Service | Evenza Hospitality Services" />
+        <meta property="og:description" content="Terms of service, booking confirmations, and cancellation policies for Evenza Hospitality Services." />
         <meta property="og:url" content={`${SITE}/terms`} />
         <meta property="og:type" content="website" />
         <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
       </Helmet>
 
-      <nav aria-label="Breadcrumb" className="max-w-4xl mx-auto px-6 pt-4 pb-2">
-        <ol className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <li><Link to="/" className="hover:text-gold transition-colors">Home</Link></li>
-          <li className="text-gold">› Terms of Service</li>
+      <nav aria-label="Breadcrumbs" className="breadcrumb-trail max-w-4xl mx-auto px-6 pt-4 pb-2">
+        <ol className="flex flex-wrap items-center text-xs text-muted-foreground list-none p-0 m-0">
+          <li><Link to="/" className="hover:text-gold underline-offset-4 hover:underline py-1 inline-block">Home</Link></li>
+          <li><Link to="/terms" aria-current="page" className="text-gold font-semibold py-1 inline-block">Terms of Service</Link></li>
         </ol>
       </nav>
 
       <article className="max-w-4xl mx-auto px-6 py-12">
         <h1 className="font-display text-4xl md:text-5xl text-foreground mb-4">Terms of Service</h1>
         <p className="text-muted-foreground mb-8">
-          <time dateTime="2026-10-29">Last updated: 29 October 2026</time>
+          <time dateTime="2026-10-29">Last updated: 29 October 2026</time> · Shree Ji Company Pvt. Ltd.
         </p>
 
-        <div className="prose prose-lg max-w-none space-y-6 text-muted-foreground leading-relaxed">
+        <div className="prose-evenza max-w-none space-y-6 text-muted-foreground leading-relaxed">
           <section>
             <h2 id="acceptance" className="font-display text-2xl text-foreground mt-8 mb-3">Acceptance of Terms</h2>
             <p>By using the Evenza Hospitality Services website or engaging our event manpower services, you agree to these Terms of Service. Evenza is a brand of Shree Ji Company Pvt. Ltd., a registered company based in Jaipur, Rajasthan, India.</p>

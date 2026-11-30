@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "updated": "2026-11-29",
+  "organization": {
+    "name": "Evenza Hospitality Services",
+    "legalName": "Shree Ji Company Pvt. Ltd.",
+    "url": "https://evenzaa-sable.vercel.app",
+    "email": "indiaevenza@gmail.com",
+    "phone": "+91 91617 10849",
+    "headquarters": "Choti Chaupad, Jaipur, Rajasthan 302002, India",
+    "sla": "within 2 hours"
+  },
+  "resources": {
+    "llmsTxt": "https://evenzaa-sable.vercel.app/llms.txt",
+    "llmsFullTxt": "https://evenzaa-sable.vercel.app/llms-full.txt",
+    "pricingMarkdown": "https://evenzaa-sable.vercel.app/pricing.md",
+    "sitemapXml": "https://evenzaa-sable.vercel.app/sitemap.xml",
+    "robotsTxt": "https://evenzaa-sable.vercel.app/robots.txt"
+  },
+  "webmcpTools": [
+    {
+      "name": "bookEventManpower",
+      "kind": "declarative_form",
+      "page": "https://evenzaa-sable.vercel.app/contact",
+      "description": "Submit an event staffing enquiry for Jaipur or pan-India with 2-hour quote SLA."
+    },
+    {
+      "name": "applyEvenzaCrew",
+      "kind": "declarative_form",
+      "page": "https://evenzaa-sable.vercel.app/join-our-team",
+      "description": "Register as event volunteer, hospitality hostess, backstage crew, or coordinator."
+    },
+    {
+      "name": "getEvenzaPricingRates",
+      "kind": "imperative_read_only",
+      "description": "Return transparent 2026–2027 Jaipur daily shift pricing ranges in INR."
+    },
+    {
+      "name": "estimateCrewHeadcount",
+      "kind": "imperative_read_only",
+      "description": "Recommend hospitality & event crew headcount from event type and guest count."
+    },
+    {
+      "name": "getEvenzaServices",
+      "kind": "imperative_read_only",
+      "description": "List core event staffing service verticals and landing URLs."
+    },
+    {
+      "name": "getEvenzaCoverageCities",
+      "kind": "imperative_read_only",
+      "description": "List cities and flagship venues served across Rajasthan and pan-India."
+    }
+  ]
+}

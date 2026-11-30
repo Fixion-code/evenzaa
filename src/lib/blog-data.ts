@@ -21,6 +21,7 @@ export interface BlogPost {
   author: {
     name: string;
     role: string;
+    bio: string;
     url: string;
     id: string;
   };
@@ -34,16 +35,92 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    slug: "event-manpower-cost-jaipur",
-    title: "Event Manpower Cost in Jaipur: Complete 2026 Price Guide",
-    seoTitle: "Event Manpower Cost in Jaipur: 2026 Price Guide | Evenza",
-    metaDescription: "How much does event staff cost in Jaipur? Compare 2026 daily rates for hospitality hostesses, volunteers, bouncers, and tour managers. Transparent price ranges.",
-    datePublished: "2026-10-10",
-    dateModified: "2026-10-29",
+    slug: "how-to-choose-event-manpower-agency-jaipur-2027",
+    title: "How to Choose an Event Manpower Agency & Vendor in Jaipur (2027 Guide)",
+    seoTitle: "Event Manpower Agency Jaipur (2027 Vendor Guide) | Evenza",
+    metaDescription: "Hiring a 2027 event manpower vendor in Jaipur? Compare staff verification, 1-to-8 supervision, GST compliance, and booking timelines.",
+    datePublished: "2026-11-29",
+    dateModified: "2026-11-30",
     author: {
       name: "Shlok Aggarwal",
-      role: "Co-Founder, Evenza",
-      url: `${SITE_CONFIG.url}/about`,
+      role: "Founder & Director, Evenza Hospitality Services",
+      bio: "Shlok Aggarwal founded Evenza Hospitality Services under Shree Ji Company Pvt. Ltd. in Jaipur. He leads pan-India operations for live concerts, corporate summits at JECC, and multi-day destination weddings across Rajasthan.",
+      url: `${SITE_CONFIG.url}/about#shlok`,
+      id: `${SITE_CONFIG.url}/about#shlok`,
+    },
+    category: "2027 Planning Guide",
+    readingTime: "6 min read",
+    leadParagraph:
+      "An event manpower vendor in 2027 should be evaluated on five non-negotiable standards: government ID verification, mandatory on-ground supervision (minimum one supervisor per 8 to 12 crew), transparent GST invoicing without broker markups, uniformed grooming protocols, and contracted backup replacements. Booking your Jaipur or Rajasthan agency early locks experienced bilingual crew for peak 2027 wedding and conference dates.",
+    sections: [
+      {
+        heading: "What Makes a Top Event Manpower Agency in 2027?",
+        id: "what-makes-top-agency-2027",
+        content:
+          "Event planners searching for a leading manpower agency in 2027 face a clear split in Jaipur's market: informal daily-wage contractors versus founder-led operational vendors. On high-stakes weddings at Rambagh Palace or 2,000-delegate summits at JECC Sitapura, having an on-site supervisor and briefed backup roster matters far more than the lowest per-shift rate.",
+        list: [
+          "Direct Hiring (Zero Broker Chains): Ensure the agency deploys its own vetted roster rather than subcontracting your event to unknown third parties on event morning.",
+          "Written Call Sheets & Role Briefings: Every crew member should know exact reporting times, uniform codes (black formals vs Rajasthani ethnic), and zone assignments 24 hours prior.",
+          "Identity Verification & Compliance: Ask for registered company details (e.g., Pvt. Ltd. GST billing) and photo ID attendance rosters before granting VIP zone access.",
+          "1-to-10 Supervisory Coverage: Never hire uncoordinated runners without a dedicated floor lead handling rotations and meal breaks.",
+        ],
+      },
+      {
+        heading: "Checklist: Comparing Event Manpower Vendors for 2027 Bookings",
+        id: "vendor-comparison-2027",
+        content:
+          "Before signing a contract with any manpower vendor in 2027 across Jaipur, Udaipur, Delhi NCR, or Mumbai, verify how they score across operational accountability:",
+        table: {
+          headers: ["Evaluation Criteria", "Professional Manpower Vendor (Evenza Standard)", "Unorganised Local Broker"],
+          rows: [
+            ["Company Status & Billing", "Registered entity (Shree Ji Company Pvt. Ltd.) with GST invoice", "Cash-only / unverified third-party slips"],
+            ["On-Ground Supervision", "Dedicated floor supervisor included for 8+ crew", "You manage crew attendance yourself"],
+            ["Staff Vetting & Grooming", "Government ID checked, pre-event grooming & uniform audit", "Walk-in casual hires with mismatched attire"],
+            ["No-Show Backup Plan", "Reserve standby runners kept ready on call", "Short-staffed counters if people drop out"],
+            ["2027 Outstation Readiness", "Team travel, stay & meals managed pan-India", "Jaipur-only; no accountability outstation"],
+          ],
+        },
+      },
+      {
+        heading: "When to Book Your Event Manpower Vendor for 2027",
+        id: "booking-timeline-2027",
+        content:
+          "Peak 2027 destination wedding dates (January–March and November–December 2027) as well as major expos at JECC Sitapura fill experienced bilingual crew rosters weeks in advance. For crews of 25+ hospitality hostesses, shadows, or backstage runners, lock your staffing agency 14 to 21 days prior; for urgent local Jaipur deployments under 15 staff, Evenza mobilizes within 24 to 48 hours.",
+      },
+    ],
+    faqs: [
+      {
+        q: "How do I verify an event manpower vendor in Jaipur before hiring for 2027?",
+        a: "Request the agency's registered business name, GST details, recent venue portfolio from Rajasthan properties, supervisor ratio per crew size, and written uniform standards before paying an advance.",
+      },
+      {
+        q: "Are Evenza bookings open for 2027 destination weddings and corporate events?",
+        a: "Yes. Evenza accepts advance bookings for 2027 weddings, expos, summits, and concerts across Jaipur, Udaipur, Jodhpur, Delhi NCR, Mumbai, and 30+ Indian cities with fixed crew allocations.",
+      },
+      {
+        q: "Does Evenza work directly with wedding planners and MICE agencies as a manpower partner?",
+        a: "Yes. We act as a white-label or direct on-ground manpower vendor for wedding planners, production houses, and corporate agencies across India with NDA-compliant briefings.",
+      },
+    ],
+    relatedServices: [
+      { label: "Manpower Agency Jaipur", path: "/manpower-agency-jaipur" },
+      { label: "Event Manpower Jaipur", path: "/event-manpower-jaipur" },
+      { label: "Event Staff Pricing Guide", path: "/event-staff-pricing-jaipur" },
+      { label: "Request 2027 Quote", path: "/contact" },
+    ],
+  },
+  {
+    slug: "event-manpower-cost-jaipur",
+    title: "Event Manpower Cost in Jaipur: 2026–2027 Rate & Budget Guide",
+    seoTitle: "Event Manpower Cost Jaipur (2026–2027 Rate Guide) | Evenza",
+    metaDescription: "Compare 2026–2027 daily rates for Jaipur hospitality hostesses, event volunteers, bouncers & tour managers with transparent direct pricing.",
+    datePublished: "2026-10-10",
+    dateModified: "2026-11-30",
+    author: {
+      name: "Shlok Aggarwal",
+      role: "Founder & Director, Evenza Hospitality Services",
+      bio: "Shlok Aggarwal founded Evenza Hospitality Services under Shree Ji Company Pvt. Ltd. in Jaipur. He oversees pan-India deployments across live concerts, corporate summits, and large-scale public gatherings.",
+      url: `${SITE_CONFIG.url}/about#shlok`,
       id: `${SITE_CONFIG.url}/about#shlok`,
     },
     category: "Cost & Budgeting",
@@ -64,7 +141,7 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
       {
-        heading: "2026 Event Staff Rate Card for Jaipur & Rajasthan",
+        heading: "2026–2027 Event Staff Rate Card for Jaipur & Rajasthan",
         id: "rate-card",
         content:
           "Below is an indicative benchmark of daily rates per crew member for standard 8-hour shifts across corporate events, luxury weddings, and concerts in Jaipur:",
@@ -100,20 +177,21 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedServices: [
       { label: "Event Staff Pricing Guide", path: "/event-staff-pricing-jaipur" },
       { label: "Event Manpower in Jaipur", path: "/event-manpower-jaipur" },
-      { label: "Hospitality Staff Jaipur", path: "/hospitality-staff-jaipur" },
+      { label: "Hospitality Team Jaipur", path: "/hospitality-team-jaipur" },
     ],
   },
   {
     slug: "how-many-hospitality-staff-for-wedding",
     title: "How Many Hospitality Staff Do You Need for a Wedding? (Staffing Ratios)",
-    seoTitle: "Wedding Hospitality Staff Ratio Guide (By Guest Count) | Evenza",
-    metaDescription: "Calculate exact wedding hospitality staff needed for 200, 500, or 1000+ guest weddings. Staffing ratios for airport desks, hotel check-ins, and sangeet.",
+    seoTitle: "Wedding Hospitality Staff Ratio Guide (Jaipur) | Evenza",
+    metaDescription: "Calculate exact wedding hospitality staff needed for 200, 500, or 1,000+ guest weddings. Ratios for airport desks, hotel check-ins, and sangeet.",
     datePublished: "2026-10-18",
-    dateModified: "2026-10-29",
+    dateModified: "2026-11-30",
     author: {
       name: "Stuti Shukla",
-      role: "Co-Founder, Evenza",
-      url: `${SITE_CONFIG.url}/about`,
+      role: "Co-Founder & Operations Lead, Evenza Hospitality Services",
+      bio: "Stuti Shukla co-founded Evenza Hospitality Services in Jaipur. She oversees luxury destination wedding hospitality teams, guest shadow coordinators, uniform grooming standards, and Rajasthan volunteer training.",
+      url: `${SITE_CONFIG.url}/about#stuti`,
       id: `${SITE_CONFIG.url}/about#stuti`,
     },
     category: "Wedding Planning",
@@ -160,8 +238,8 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     relatedServices: [
-      { label: "Wedding Event Staff Jaipur", path: "/wedding-event-staff-jaipur" },
-      { label: "Hospitality Staff Jaipur", path: "/hospitality-staff-jaipur" },
+      { label: "Wedding Staff Jaipur", path: "/wedding-staff-jaipur" },
+      { label: "Hospitality Team Jaipur", path: "/hospitality-team-jaipur" },
       { label: "Tour Managers Rajasthan", path: "/tour-managers-rajasthan" },
     ],
   },
@@ -171,11 +249,12 @@ export const BLOG_POSTS: BlogPost[] = [
     seoTitle: "Event Volunteer vs Paid Staff: Which to Hire? | Evenza",
     metaDescription: "Comparing event volunteers vs paid professional event staff. Pros, cons, legal considerations, reliability, and cost impact for event organisers.",
     datePublished: "2026-10-22",
-    dateModified: "2026-10-29",
+    dateModified: "2026-11-29",
     author: {
       name: "Shlok Aggarwal",
-      role: "Co-Founder, Evenza",
-      url: `${SITE_CONFIG.url}/about`,
+      role: "Founder & Director, Evenza Hospitality Services",
+      bio: "Shlok Aggarwal founded Evenza Hospitality Services under Shree Ji Company Pvt. Ltd. in Jaipur. He leads pan-India operations for live concerts, corporate summits at JECC, and multi-day destination weddings across Rajasthan.",
+      url: `${SITE_CONFIG.url}/about#shlok`,
       id: `${SITE_CONFIG.url}/about#shlok`,
     },
     category: "Management Insights",

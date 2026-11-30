@@ -18,28 +18,29 @@ export function PrivacyPolicy() {
       <Helmet>
         <title>Privacy Policy | Evenza Hospitality Services</title>
         <meta name="description" content="Evenza's privacy policy outlines how we collect, use, and protect your personal information when you use our event manpower and hospitality staffing services." />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <link rel="canonical" href={`${SITE}/privacy-policy`} />
         <meta property="og:title" content="Privacy Policy | Evenza Hospitality Services" />
+        <meta property="og:description" content="How Evenza Hospitality Services collects, uses, and safeguards your contact and enquiry details." />
         <meta property="og:url" content={`${SITE}/privacy-policy`} />
         <meta property="og:type" content="website" />
         <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
       </Helmet>
 
-      <nav aria-label="Breadcrumb" className="max-w-4xl mx-auto px-6 pt-4 pb-2">
-        <ol className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <li><Link to="/" className="hover:text-gold transition-colors">Home</Link></li>
-          <li className="text-gold">› Privacy Policy</li>
+      <nav aria-label="Breadcrumbs" className="breadcrumb-trail max-w-4xl mx-auto px-6 pt-4 pb-2">
+        <ol className="flex flex-wrap items-center text-xs text-muted-foreground list-none p-0 m-0">
+          <li><Link to="/" className="hover:text-gold underline-offset-4 hover:underline py-1 inline-block">Home</Link></li>
+          <li><Link to="/privacy-policy" aria-current="page" className="text-gold font-semibold py-1 inline-block">Privacy Policy</Link></li>
         </ol>
       </nav>
 
       <article className="max-w-4xl mx-auto px-6 py-12">
         <h1 className="font-display text-4xl md:text-5xl text-foreground mb-4">Privacy Policy</h1>
         <p className="text-muted-foreground mb-8">
-          <time dateTime="2026-10-29">Last updated: 29 October 2026</time>
+          <time dateTime="2026-10-29">Last updated: 29 October 2026</time> · Shree Ji Company Pvt. Ltd.
         </p>
 
-        <div className="prose prose-lg max-w-none space-y-6 text-muted-foreground leading-relaxed">
+        <div className="prose-evenza max-w-none space-y-6 text-muted-foreground leading-relaxed">
           <section>
             <h2 id="information-collection" className="font-display text-2xl text-foreground mt-8 mb-3">Information We Collect</h2>
             <p>When you contact Evenza Hospitality Services through our website, WhatsApp, phone, or contact form, we may collect your name, phone number, email address, event details, city, and any additional information you share. This information is used solely to process your enquiry and provide event staffing services.</p>

@@ -1,151 +1,174 @@
-import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { ChevronRight, ArrowRight, MapPin, Calendar, Users } from "lucide-react";
+import { ArrowRight, MapPin, Calendar, Users } from "lucide-react";
 import { CASE_STUDIES } from "@/lib/case-studies";
-import { cloudinaryUrl } from "@/lib/cloudinary";
+import { cloudinaryUrl, cloudinarySrcSet } from "@/lib/cloudinary";
+import { SITE_CONFIG } from "@/lib/siteConfig";
 
-const SITE = "https://evenzaa-sable.vercel.app";
+const SITE = SITE_CONFIG.url;
 
 export function CaseStudies() {
   const url = `${SITE}/case-studies`;
 
   const pageJsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: "Our Work & Case Studies | Evenza Event Manpower",
-    description:
-      "Explore real-world case studies of events managed by Evenza in Jaipur and Rajasthan. From royal destination weddings to corporate summits and live concerts.",
-    url,
-    publisher: {
-      "@type": "Organization",
-      name: "Evenza Hospitality Services",
-      url: SITE,
-    },
-  };
-
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE },
-      { "@type": "ListItem", position: 2, name: "Case Studies", item: url },
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: "Our Work & Case Studies | Evenza Event Manpower",
+        description:
+          "Explore verified case studies of events staffed by Evenza in Jaipur and Rajasthan — destination weddings, corporate summits, and live concerts.",
+        isPartOf: { "@id": `${SITE}/#website` },
+        about: { "@id": `${SITE}/#organization` },
+        datePublished: "2024-06-01",
+        dateModified: "2026-11-30",
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+          { "@type": "ListItem", position: 2, name: "Case Studies", item: url },
+        ],
+      },
     ],
   };
 
   return (
-    <main className="pt-24 min-h-screen-dvh bg-background">
+    <main id="main-content" className="pt-24 min-h-screen-dvh bg-background">
       <Helmet>
         <title>Our Work & Case Studies | Evenza Event Manpower</title>
         <meta
           name="description"
-          content="Explore real-world case studies of events managed by Evenza in Jaipur and Rajasthan. See how we deliver flawless manpower and hospitality on the ground."
+          content="Explore real case studies of events staffed by Evenza in Jaipur and Rajasthan — royal weddings, JECC tech summits, and live concerts."
         />
-        <meta name="robots" content="index, follow" />
+        <meta
+          name="robots"
+          content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+        />
         <link rel="canonical" href={url} />
+        <meta property="og:title" content="Our Work & Case Studies | Evenza Event Manpower" />
+        <meta
+          property="og:description"
+          content="Real case studies of destination weddings, corporate summits, and live concerts staffed by Evenza in Jaipur and Rajasthan."
+        />
+        <meta property="og:url" content={url} />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content={`${SITE}/og-image.jpg`} />
         <script type="application/ld+json">{JSON.stringify(pageJsonLd)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
       </Helmet>
 
-      {/* ── Breadcrumb ── */}
-      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-6 lg:px-12 pt-4 pb-2">
-        <ol className="flex items-center gap-1.5 text-xs text-muted-foreground">
+      {/* Semantic Breadcrumb Navigation */}
+      <nav
+        aria-label="Breadcrumbs"
+        className="breadcrumb-trail max-w-7xl mx-auto px-6 lg:px-12 pt-4 pb-2"
+      >
+        <ol className="flex flex-wrap items-center text-xs text-muted-foreground list-none p-0 m-0">
           <li>
-            <Link to="/" className="hover:text-gold transition-colors">
+            <Link to="/" className="hover:text-gold underline-offset-4 hover:underline py-1 inline-block">
               Home
             </Link>
           </li>
-          <ChevronRight className="w-3 h-3" />
-          <li className="text-gold truncate max-w-[240px]">Case Studies</li>
+          <li>
+            <Link to="/case-studies" aria-current="page" className="text-gold font-semibold py-1 inline-block">
+              Case Studies
+            </Link>
+          </li>
         </ol>
       </nav>
 
-      {/* ── HERO ── */}
-      <section className="relative py-16 md:py-24 overflow-hidden border-b border-white/5">
+      {/* HERO — Visible immediately on SSR */}
+      <section className="relative py-14 md:py-20 overflow-hidden border-b border-border">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center max-w-3xl mx-auto"
-          >
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl text-foreground mb-6 leading-tight">
+          <div className="text-center max-w-3xl mx-auto">
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl text-foreground mb-5 leading-tight">
               Our <span className="text-gold italic">Work</span>
             </h1>
-            <p className="text-lg md:text-xl text-cream/70 leading-relaxed mb-8">
-              We don't just supply manpower; we deliver successful events. Explore our recent case studies across destination weddings, corporate summits, and large-scale concerts in Rajasthan.
+            <p className="answer-lead text-lg md:text-xl text-muted-foreground leading-relaxed mb-6">
+              See how Evenza deploys vetted, supervised manpower teams on the ground across royal destination weddings, 2,000-delegate JECC conferences, and international concerts across Jaipur and Rajasthan.
             </p>
-          </motion.div>
+            <div className="flex flex-wrap justify-center gap-4 text-xs text-muted-foreground">
+              <span>40–65+ Staff Per Featured Deployment</span>
+              <span>•</span>
+              <span>1 Supervisor Per 8–15 Crew</span>
+              <span>•</span>
+              <span>Zero Missed Check-Ins</span>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ── CASE STUDIES GRID ── */}
-      <section className="py-20">
+      {/* CASE STUDIES GRID */}
+      <section className="py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <h2 className="sr-only">Featured Event Staffing Case Studies</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {CASE_STUDIES.map((study, idx) => (
-              <motion.article
+              <article
                 key={study.slug}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="group flex flex-col bg-card rounded-2xl border border-white/5 hover:border-gold/30 transition-colors duration-300 overflow-hidden"
+                className="group flex flex-col bg-card rounded-2xl border border-border hover:border-gold/40 transition-colors duration-200 overflow-hidden shadow-sm"
               >
-                {/* Thumbnail */}
-                <Link to={`/case-studies/${study.slug}`} className="block relative aspect-video overflow-hidden bg-white/5">
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent z-10" />
+                <Link
+                  to={`/case-studies/${study.slug}`}
+                  className="block relative aspect-[3/2] overflow-hidden bg-muted"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent z-10 pointer-events-none" />
                   <img
                     src={cloudinaryUrl(study.thumbnail, { width: 600, height: 400 })}
-                    alt={study.title}
+                    srcSet={cloudinarySrcSet(study.thumbnail, [400, 600, 900], { aspectRatio: 3 / 2 })}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    alt={`${study.eventType}: ${study.title}`}
                     width={600}
                     height={400}
-                    loading="lazy"
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    fetchpriority={idx === 0 ? "high" : "auto"}
                     decoding="async"
-                    className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-4 left-4 z-20">
-                    <span className="inline-block px-3 py-1 bg-background/80 backdrop-blur text-gold text-xs font-medium rounded-full border border-white/10">
+                    <span className="inline-block px-3 py-1 bg-card/95 text-gold text-xs font-semibold rounded-full border border-border shadow-sm">
                       {study.eventType}
                     </span>
                   </div>
                 </Link>
 
-                {/* Content */}
                 <div className="flex flex-col flex-grow p-6">
-                  <div className="flex items-center gap-4 text-xs text-cream/50 mb-4">
+                  <div className="flex items-center gap-4 text-xs text-muted-foreground mb-3">
                     <div className="flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5" /> {study.location}
+                      <MapPin className="w-3.5 h-3.5 text-gold" aria-hidden="true" /> {study.location}
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5" /> {study.date}
+                      <Calendar className="w-3.5 h-3.5 text-gold" aria-hidden="true" /> {study.date}
                     </div>
                   </div>
 
                   <Link to={`/case-studies/${study.slug}`} className="block group-hover:text-gold transition-colors">
-                    <h2 className="font-display text-xl text-foreground mb-3 leading-snug line-clamp-2">
+                    <h3 className="font-display text-xl text-foreground mb-3 leading-snug line-clamp-2">
                       {study.title}
-                    </h2>
+                    </h3>
                   </Link>
-                  
-                  <p className="text-sm text-cream/60 leading-relaxed mb-6 line-clamp-3">
-                    {study.challenge}
+
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-6 line-clamp-3">
+                    {study.executiveSummary}
                   </p>
 
-                  <div className="mt-auto pt-5 border-t border-white/5 flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-xs font-medium text-cream/80">
-                      <Users className="w-4 h-4 text-gold" />
-                      {study.manpowerSupplied}
+                  <div className="mt-auto pt-4 border-t border-border flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-xs font-medium text-foreground">
+                      <Users className="w-4 h-4 text-gold shrink-0" aria-hidden="true" />
+                      <span>{study.manpowerSupplied}</span>
                     </div>
                     <Link
                       to={`/case-studies/${study.slug}`}
-                      className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-gold hover:text-gold/80 transition-colors"
+                      className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-gold hover:opacity-80 transition-opacity py-2 shrink-0"
                     >
-                      Read Case Study <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                      Read Case Study <ArrowRight className="w-3.5 h-3.5 ml-1" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
         </div>

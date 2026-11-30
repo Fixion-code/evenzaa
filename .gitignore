@@ -10,6 +10,8 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+archive-raw-assets
+*.tsbuildinfo
 *.local
 
 # Editor directories and files

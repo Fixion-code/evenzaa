@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { SectionHeader } from "./SectionHeader";
 import { ROLES } from "@/lib/constants";
 
@@ -20,13 +19,9 @@ export function Roles() {
       />
 
       <div className="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-gold/20 rounded-lg overflow-hidden border border-border">
-        {ROLES.map((r, i) => (
-          <motion.div
+        {ROLES.map((r) => (
+          <div
             key={r.title}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, delay: i * 0.05 }}
             className="card p-6 md:p-8 group"
           >
             <div className="flex items-center gap-3 mb-3">
@@ -34,7 +29,7 @@ export function Roles() {
               <h3 id={`role-${r.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="font-display text-2xl text-foreground">{r.title}</h3>
             </div>
             <p className="text-muted-foreground leading-relaxed pl-4">{r.desc}</p>
-          </motion.div>
+          </div>
         ))}
       </div>
     </section>

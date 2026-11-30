@@ -1,164 +1,101 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-
-  <!-- Homepage -->
-  <url><loc>https://evenzaa-sable.vercel.app/</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/volunteers</loc><lastmod>2026-10-29</lastmod></url>
-
-  <!-- Portfolio — Proof of Work (image-heavy, high SEO priority) -->
   <url>
     <loc>https://evenzaa-sable.vercel.app/portfolio</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <image:image>
-      <image:loc>https://res.cloudinary.com/deif3jvr/image/upload/q_auto,f_auto,w_1200/v1/evenza/concerts/concert-event-manpower-jaipur</image:loc>
-      <image:caption>Evenza concert event manpower team managing full-scale live music event operations in Jaipur, Rajasthan</image:caption>
-      <image:title>Concert Event Manpower — Jaipur</image:title>
+      <image:loc>https://evenzaa-sable.vercel.app/assets/img/portfolio/optimized/concert-event-manpower-jaipur.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://res.cloudinary.com/deif3jvr/image/upload/q_auto,f_auto,w_1200/v1/evenza/weddings/destination-wedding-hospitality-rajasthan</image:loc>
-      <image:caption>Evenza destination wedding hospitality team managing VIP services at a royal heritage wedding in Rajasthan</image:caption>
-      <image:title>Destination Wedding Hospitality — Rajasthan</image:title>
+      <image:loc>https://evenzaa-sable.vercel.app/assets/img/portfolio/optimized/destination-wedding-hospitality-rajasthan.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://res.cloudinary.com/deif3jvr/image/upload/q_auto,f_auto,w_1200/v1/evenza/corporate/corporate-event-hospitality-jaipur</image:loc>
-      <image:caption>Evenza corporate event hospitality team managing a large-scale business summit in Jaipur</image:caption>
-      <image:title>Corporate Event Hospitality — Jaipur</image:title>
+      <image:loc>https://evenzaa-sable.vercel.app/assets/img/portfolio/optimized/corporate-conference-team-jaipur.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://res.cloudinary.com/deif3jvr/image/upload/q_auto,f_auto,w_1200/v1/evenza/exhibitions/exhibition-manpower-jaipur</image:loc>
-      <image:caption>Evenza exhibition manpower team managing visitor flow and booth coordination at a trade fair in Jaipur</image:caption>
-      <image:title>Exhibition Manpower — Jaipur</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://res.cloudinary.com/deif3jvr/image/upload/q_auto,f_auto,w_1200/v1/evenza/festivals/festival-hospitality-team-jaipur</image:loc>
-      <image:caption>Evenza festival hospitality team managing guest services at a large public festival in Jaipur</image:caption>
-      <image:title>Festival Hospitality — Jaipur</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://res.cloudinary.com/deif3jvr/image/upload/q_auto,f_auto,w_1200/v1/evenza/political/political-rally-crowd-management-jaipur</image:loc>
-      <image:caption>Evenza political rally crowd management team handling large-scale public gathering logistics in Jaipur</image:caption>
-      <image:title>Political Rally Crowd Management — Jaipur</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://res.cloudinary.com/deif3jvr/image/upload/q_auto,f_auto,w_1200/v1/evenza/sports/sports-event-manpower-jaipur</image:loc>
-      <image:caption>Evenza sports event manpower team managing ground operations and spectator management in Jaipur</image:caption>
-      <image:title>Sports Event Manpower — Jaipur</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://res.cloudinary.com/deif3jvr/image/upload/q_auto,f_auto,w_1200/v1/evenza/college/college-fest-manpower-jaipur</image:loc>
-      <image:caption>Evenza college fest manpower team managing stage events and crowd control at a cultural festival in Jaipur</image:caption>
-      <image:title>College Fest Manpower — Jaipur</image:title>
+      <image:loc>https://evenzaa-sable.vercel.app/assets/img/portfolio/optimized/exhibition-manpower-jaipur.webp</image:loc>
     </image:image>
   </url>
-
-  <!-- Jaipur Core Service Pages (Priority Tier 1) -->
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-jaipur</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/hospitality-team-jaipur</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/wedding-staff-jaipur</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/corporate-event-staffing-jaipur</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-volunteers-jaipur</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/exhibition-staff-jaipur</loc><lastmod>2026-10-29</lastmod></url>
-
-  <!-- New Jaipur & Rajasthan Service Pages (Priority Tier 2) -->
-  <url><loc>https://evenzaa-sable.vercel.app/hospitality-manpower-jaipur</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/wedding-hospitality-jaipur</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-staffing-rajasthan</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-rajasthan</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/manpower-agency-jaipur</loc><lastmod>2026-10-29</lastmod></url>
-
-  <!-- Rajasthan City Pages (Priority Tier 3) -->
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-udaipur</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-jodhpur</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-ajmer</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-kota</loc><lastmod>2026-10-29</lastmod></url>
-
-  <!-- Major Metro City Pages (Priority Tier 3) -->
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-delhi</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-gurgaon</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-noida</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-mumbai</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-ahmedabad</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-lucknow</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-pune</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-bengaluru</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-hyderabad</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-chennai</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-chandigarh</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-goa</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-indore</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-surat</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-kolkata</loc><lastmod>2026-10-29</lastmod></url>
-
-  <!-- Volunteer City Pages — supply side, targets "volunteering [city]" -->
-  <url><loc>https://evenzaa-sable.vercel.app/volunteering-jaipur</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/volunteering-delhi</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/volunteering-mumbai</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/volunteering-bengaluru</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/volunteering-hyderabad</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/volunteering-chennai</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/volunteering-kolkata</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/volunteering-pune</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/volunteering-ahmedabad</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/volunteering-chandigarh</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/volunteering-lucknow</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/volunteering-goa</loc><lastmod>2026-10-29</lastmod></url>
-
-  <!-- Volunteer State Pages — broad state-level coverage -->
-  <url><loc>https://evenzaa-sable.vercel.app/volunteering-india</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/volunteering-rajasthan</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/volunteering-uttar-pradesh</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/volunteering-maharashtra</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/volunteering-karnataka</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/volunteering-tamil-nadu</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/volunteering-west-bengal</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/volunteering-gujarat</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/volunteering-punjab</loc><lastmod>2026-10-29</lastmod></url>
-
-  <!-- Student & Fresher Intent Pages -->
-  <url><loc>https://evenzaa-sable.vercel.app/event-jobs-students</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/part-time-event-work</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/freelance-event-work-india</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-internship-jaipur</loc><lastmod>2026-10-29</lastmod></url>
-
-  <!-- Manpower State Pages — demand side, for clients hiring -->
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-india</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/manpower-agency-rajasthan</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-uttar-pradesh</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-maharashtra</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-karnataka</loc><lastmod>2026-10-29</lastmod></url>
-
-  <!-- Case Studies & Proof of Work -->
-  <url><loc>https://evenzaa-sable.vercel.app/case-studies</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/case-studies/royal-destination-wedding-jaipur</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/case-studies/corporate-tech-summit-jecc</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/case-studies/live-music-concert-crew</loc><lastmod>2026-10-29</lastmod></url>
-
-  <!-- Legal & Trust Pages -->
-  <url><loc>https://evenzaa-sable.vercel.app/about</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/contact</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/faq</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/privacy-policy</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/terms</loc><lastmod>2026-10-29</lastmod></url>
-
-  <!-- Specialized Buyer & Talent Pages (Master Prompt Section 3A) -->
-  <url><loc>https://evenzaa-sable.vercel.app/hospitality-staff-jaipur</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/wedding-event-staff-jaipur</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-crew-backstage-crew-jaipur</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/tour-managers-rajasthan</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/corporate-event-staff-jaipur</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/crowd-security-management-jaipur</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/rally-sports-event-staffing-rajasthan</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/event-staff-pricing-jaipur</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/volunteer-in-jaipur</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/part-time-event-jobs-jaipur</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/freelance-event-work-rajasthan</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/join-our-team</loc><lastmod>2026-10-29</lastmod></url>
-
-  <!-- Blog & Pillar Articles -->
-  <url><loc>https://evenzaa-sable.vercel.app/blog</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/blog/event-manpower-cost-jaipur</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/blog/how-many-hospitality-staff-for-wedding</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://evenzaa-sable.vercel.app/blog/event-volunteer-vs-paid-staff</loc><lastmod>2026-10-29</lastmod></url>
-
+  <url><loc>https://evenzaa-sable.vercel.app/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/about</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/contact</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/faq</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteers</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/join-our-team</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/case-studies</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/blog</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/privacy-policy</loc><lastmod>2026-06-01</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/terms</loc><lastmod>2026-06-01</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/case-studies/royal-destination-wedding-jaipur</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/case-studies/corporate-tech-summit-jecc</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/case-studies/live-music-concert-crew</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/blog/how-to-choose-event-manpower-agency-jaipur-2027</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/blog/event-manpower-cost-jaipur</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/blog/how-many-hospitality-staff-for-wedding</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/blog/event-volunteer-vs-paid-staff</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-jaipur</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-volunteers-jaipur</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/hospitality-team-jaipur</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/wedding-staff-jaipur</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/corporate-event-staffing-jaipur</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/exhibition-staff-jaipur</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/wedding-hospitality-jaipur</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-rajasthan</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/manpower-agency-jaipur</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-udaipur</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-jodhpur</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-ajmer</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-kota</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-delhi</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-gurgaon</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-noida</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-mumbai</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-ahmedabad</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-lucknow</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-pune</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-bengaluru</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-hyderabad</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-chennai</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-chandigarh</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-goa</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-indore</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-surat</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-kolkata</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteering-jaipur</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteering-delhi</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteering-mumbai</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteering-bengaluru</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteering-hyderabad</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteering-chennai</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteering-kolkata</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteering-pune</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteering-ahmedabad</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteering-chandigarh</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteering-lucknow</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteering-goa</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteering-india</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteering-rajasthan</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteering-uttar-pradesh</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteering-maharashtra</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteering-karnataka</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteering-tamil-nadu</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteering-west-bengal</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteering-gujarat</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/volunteering-punjab</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-jobs-students</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/part-time-event-work</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/freelance-event-work-india</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-internship-jaipur</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-uttar-pradesh</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-maharashtra</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-karnataka</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-manpower-india</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-crew-backstage-crew-jaipur</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/tour-managers-rajasthan</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/crowd-security-management-jaipur</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/rally-sports-event-staffing-rajasthan</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/event-staff-pricing-jaipur</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/part-time-event-jobs-jaipur</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://evenzaa-sable.vercel.app/freelance-event-work-rajasthan</loc><lastmod>2026-11-29</lastmod></url>
 </urlset>
